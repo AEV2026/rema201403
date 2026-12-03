@@ -1,0 +1,2533 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182334">
+  <meta name="description" content="Portal de rematrículas de Administración de Empresas Virtual, pénsum 201403. Consulta tus asignaturas, secciones, NRC y horarios para preparar la inscripción oficial en Banner.">
+  <title>Portal de Rematrículas | Administración de Empresas Virtual · Pénsum 201403</title>
+  <style>
+    :root{
+      --ink:#172437;--muted:#53647a;--paper:#f4f6f9;--surface:#fff;--line:#e3e8ef;
+      --navy:#172437;--navy-2:#22354d;--magenta:#d92778;--magenta-soft:#fff0f6;
+      --green:#16856b;--green-soft:#eaf7f3;--blue:#2877b8;--blue-soft:#edf5fc;
+      --amber:#9a6500;--amber-soft:#fff7e5;--shadow:0 18px 45px rgba(24,36,53,.08);
+      --radius:20px;--sidebar:258px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+    a{color:inherit}button,input,select{font:inherit}button,a{ -webkit-tap-highlight-color:transparent }
+    .skip-link{position:absolute;left:-999px;top:10px;background:#fff;padding:10px 14px;z-index:1000;border-radius:8px}
+    .skip-link:focus{left:10px}
+    .layout{min-height:100vh}
+    .sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:var(--navy);color:#f7f9fc;padding:24px 18px;display:flex;flex-direction:column;z-index:50;overflow-y:auto}
+    .brand{padding:4px 10px 24px;border-bottom:1px solid rgba(255,255,255,.13)}
+    .brand-kicker{font-size:10px;font-weight:800;letter-spacing:.17em;color:#f7a6c9;text-transform:uppercase}
+    .brand-name{font-size:15px;line-height:1.35;font-weight:780;margin-top:8px;max-width:205px}
+    .brand-sub{font-size:11px;color:#bac5d4;margin-top:5px}
+    .nav-label{font-size:10px;color:#8f9db0;text-transform:uppercase;letter-spacing:.15em;font-weight:800;margin:24px 10px 10px}
+    .nav-list{display:grid;gap:5px}
+    .nav-link{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;color:#d9e0e9;text-decoration:none;font-size:13px;font-weight:620;transition:.18s}
+    .nav-link:hover,.nav-link.active{background:rgba(255,255,255,.1);color:#fff}
+    .nav-link.active{box-shadow:inset 3px 0 var(--magenta)}
+    .nav-icon{width:18px;height:18px;display:inline-grid;place-items:center;color:#f08bb8;flex:none}
+    .nav-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .sidebar-bottom{margin-top:auto;padding:16px 10px 0;color:#aab6c5;font-size:11px;line-height:1.5}
+    .sidebar-bottom strong{color:#fff;display:block;font-size:12px;margin-bottom:4px}
+    .main{margin-left:var(--sidebar);min-width:0}
+    .topbar{height:70px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4vw,54px);position:sticky;top:0;z-index:40}
+    .topbar-left{display:flex;align-items:center;gap:12px}
+    .topbar-eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+    .topbar-title{font-size:13px;font-weight:760;color:var(--ink)}
+    .topbar-actions{display:flex;align-items:center;gap:10px}
+    .menu-toggle{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);cursor:pointer}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;border:0;border-radius:12px;padding:11px 16px;font-size:12px;font-weight:800;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:var(--magenta);color:#fff;box-shadow:0 8px 20px rgba(217,39,120,.18)}
+    .btn-primary:hover{background:#c31f6b}
+    .btn-dark{background:var(--navy);color:#fff}
+    .btn-light{background:#fff;color:var(--navy);border:1px solid var(--line)}
+    .btn-small{padding:8px 11px;font-size:11px;border-radius:9px}
+    .content{max-width:1460px;margin:0 auto;padding:32px clamp(20px,4vw,54px) 64px}
+    .hero{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;min-height:350px;padding:clamp(28px,5vw,58px);display:flex;align-items:center;background:linear-gradient(115deg,#192b41 0%,#213c56 62%,#21574e 100%);color:#fff;box-shadow:var(--shadow)}
+    .hero:before,.hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+    .hero:before{width:420px;height:420px;right:-110px;top:-195px;border:1px solid rgba(255,255,255,.16);box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)}
+    .hero:after{width:300px;height:300px;right:9%;bottom:-235px;background:rgba(217,39,120,.18);filter:blur(2px)}
+    .hero-copy{max-width:900px;position:relative;width:100%}
+    .hero h1{margin:0 0 10px}
+    .hero-date{display:flex;flex-direction:column;gap:3px;margin:0 0 18px;color:#fff}
+    .hero-date span{font-size:13px;font-weight:750;letter-spacing:.04em;color:#d3deea}
+    .hero-date strong{font-size:clamp(22px,2.5vw,30px);line-height:1.2;font-weight:850}
+    h1{font-size:clamp(32px,4.5vw,56px);line-height:1.05;letter-spacing:-.045em;margin:23px 0 14px;max-width:760px}
+    .hero p{font-size:clamp(14px,1.4vw,17px);line-height:1.65;color:#d3deea;max-width:600px;margin:0}
+    .hero .hero-purpose{font-size:clamp(17px,1.55vw,19px);line-height:1.7;max-width:720px;color:#fff}
+    .hero .hero-purpose strong{font-weight:800;color:#fff}
+    .hero-purpose-group{display:grid;gap:10px;max-width:760px}
+    .hero-purpose-group .hero-purpose{margin:0}
+    .hero .hero-purpose-secondary{color:#e4ebf2}
+    .hero .hero-banner-reminder{padding:10px 14px;border-left:4px solid var(--magenta);border-radius:0 10px 10px 0;background:rgba(255,255,255,.10)}
+    .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(230px,1fr));gap:12px;margin-top:26px;max-width:760px}
+    .hero-actions .btn{min-height:48px;justify-content:space-between;text-align:left;padding:12px 16px;font-size:13px}
+    .hero .btn-light{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.32);color:#fff}
+    .hero .btn-light:hover{background:rgba(255,255,255,.18)}
+    .hero-note{margin-top:22px;display:flex;align-items:flex-start;gap:9px;font-size:11px;color:#bfcbd8;max-width:620px}
+    .hero-note svg{width:16px;height:16px;flex:none;stroke:#f6abc9;fill:none;stroke-width:2}
+    .notice{margin:22px 0 30px;padding:15px 17px;border:1px solid #f0dba8;border-radius:15px;background:var(--amber-soft);display:flex;gap:12px;align-items:flex-start;color:#6e4c0a}
+    .notice svg{width:20px;height:20px;flex:none;stroke:#a56a00;fill:none;stroke-width:1.8}
+    .notice strong{display:block;font-size:12px;margin-bottom:2px}
+    .notice p{margin:0;font-size:11px;line-height:1.55}
+    .section{margin-top:48px}
+    .section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:18px}
+    .section-kicker{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--magenta);font-weight:900;margin-bottom:6px}
+    h2{margin:0;color:var(--ink);font-size:clamp(23px,2.5vw,30px);line-height:1.15;letter-spacing:-.035em}
+    .section-intro{margin:7px 0 0;color:var(--muted);font-size:13px;max-width:660px}
+    .quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .quick-card{display:block;min-height:150px;background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:19px;text-decoration:none;box-shadow:0 6px 20px rgba(24,36,53,.025);transition:.2s}
+    .quick-card:hover{transform:translateY(-3px);border-color:#d7b2c5;box-shadow:var(--shadow)}
+    .quick-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:var(--magenta-soft);color:var(--magenta);margin-bottom:14px}
+    .quick-icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .quick-card strong{display:block;font-size:13px;margin-bottom:4px}
+    .quick-card span:last-child{display:block;color:var(--muted);font-size:11px;line-height:1.5}
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 7px 24px rgba(24,36,53,.035)}
+    .lookup-panel{padding:22px}
+    .filters{display:grid;grid-template-columns:1.5fr 1fr .8fr .9fr 1fr 1fr auto;gap:10px;align-items:end}
+    .field label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:850;color:#596a7f;margin:0 0 6px}
+    .field input,.field select{width:100%;min-height:43px;border:1px solid #dfe5ed;border-radius:10px;background:#fff;padding:9px 12px;font-size:12px;color:var(--ink);outline:none}
+    .field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(40,119,184,.12)}
+    .results-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:17px 0 10px;color:var(--muted);font-size:11px}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+    table{width:100%;border-collapse:collapse;min-width:680px;text-align:left}
+    th{background:#f7f9fb;color:#647286;font-size:9px;text-transform:uppercase;letter-spacing:.09em;padding:12px 13px;font-weight:900}
+    td{padding:13px;border-top:1px solid var(--line);font-size:11px;vertical-align:middle}
+    tr:hover td{background:#fcfdff}
+    .subject-name{font-weight:780;color:#23344a}
+    .tag{display:inline-flex;align-items:center;border-radius:999px;padding:4px 8px;font-size:9px;font-weight:800;background:var(--blue-soft);color:#246899}
+    .tag-review{background:#fff1db;color:#8a5200}
+    .subject-table{min-width:1120px}
+    .subject-code,.table-sub{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+    .subject-table td{font-size:11px}
+    .schedule-cell strong{display:block;color:#23344a}
+    .show-more-wrap{display:flex;justify-content:center;padding:14px}
+    .show-more-wrap[hidden]{display:none}
+    .result-count-strong{font-weight:850;color:var(--ink)}
+    .empty-state{padding:30px 18px;text-align:center;color:var(--muted)}
+    .empty-icon{width:48px;height:48px;margin:0 auto 11px;border-radius:15px;background:#f1f4f8;display:grid;place-items:center;color:#62748a}
+    .empty-icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7}
+    .empty-state strong{display:block;color:var(--ink);font-size:13px;margin-bottom:4px}
+    .empty-state p{font-size:11px;max-width:470px;margin:0 auto;line-height:1.6}
+    .calendar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+    .turno-highlight{padding:22px 24px;border-radius:18px;background:linear-gradient(110deg,#1b3048,#294c67);color:#fff;box-shadow:0 12px 28px rgba(24,36,53,.10)}
+    .turno-highlight-label{font-size:10px;text-transform:uppercase;letter-spacing:.14em;font-weight:900;color:#f5b5d1}
+    .turno-highlight strong{display:block;font-size:clamp(25px,3vw,36px);line-height:1.15;letter-spacing:-.035em;margin:7px 0}
+    .turno-highlight span{font-size:12px;color:#d6e1eb}
+    .turno-alert{margin:12px 0 18px;padding:14px 17px;border:1px solid #f0dba8;border-radius:13px;background:var(--amber-soft);color:#6e4c0a;display:flex;gap:6px;align-items:flex-start;font-size:12px;line-height:1.6}
+    .turno-alert strong{white-space:nowrap}
+    .calendar-table-panel{padding:18px;background:#fff;border:1px solid var(--line);border-radius:17px;margin:18px 0}
+    .calendar-table-heading{display:flex;justify-content:space-between;align-items:center;margin:0 0 13px}
+    .calendar-table-heading .section-kicker{margin-bottom:4px}
+    .calendar-table-heading h3{font-size:16px;line-height:1.3;margin:0;color:var(--ink)}
+    .calendar-table{min-width:600px}
+    .calendar-table th:first-child,.calendar-table td:first-child{width:54%}
+    .calendar-table td{font-size:12px}
+    .calendar-table td:first-child{font-weight:760;color:#23344a}
+    .calendar-table td:nth-child(2),.calendar-table td:nth-child(3){font-weight:750;font-variant-numeric:tabular-nums}
+    .banner-check{margin:0 0 16px;padding:18px 20px;border:1px solid #cbdff0;border-radius:16px;background:#edf5fc;display:flex;gap:13px;align-items:flex-start;color:#234c6d}
+    .banner-check-icon{width:24px;height:24px;flex:none;color:#2877b8}
+    .banner-check-icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .banner-check strong{display:block;font-size:13px;margin-bottom:4px;color:#173f60}
+    .banner-check p{margin:0 0 10px;font-size:12px;line-height:1.6}
+    .calendar-footnote{margin-top:13px;padding:12px 15px;border-radius:12px;background:#f8f9fb;border:1px solid var(--line);color:#596a7f;font-size:11px}
+    .calendar-footnote strong{color:var(--ink)}
+    .calendar-card{padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff;min-height:120px}
+    .calendar-card .date-label{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--magenta);font-weight:900}
+    .calendar-card strong{display:block;font-size:15px;margin:8px 0 4px}
+    .calendar-card p{font-size:11px;color:var(--muted);margin:0}
+    .empty-calendar{grid-column:1/-1;padding:24px;border:1px dashed #cbd4df;border-radius:15px;background:#fbfcfe;color:var(--muted);font-size:12px}
+    .plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .plan-card{padding:17px;background:#fff;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;min-height:170px}
+    .plan-card .plan-number{font-size:10px;color:var(--magenta);font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+    .plan-card strong{display:block;font-size:13px;line-height:1.35;margin:8px 0}
+    .plan-card p{font-size:10px;line-height:1.55;color:var(--muted);margin:0 0 15px}
+    .plan-card button{margin-top:auto;align-self:flex-start;border:0;background:transparent;padding:0;color:var(--blue);font-size:11px;font-weight:850;cursor:pointer}
+    .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:step}
+    .step{position:relative;padding:18px 17px 17px 57px;background:#fff;border:1px solid var(--line);border-radius:15px;min-height:126px;counter-increment:step}
+    .step:before{content:counter(step,decimal-leading-zero);position:absolute;top:17px;left:16px;width:29px;height:29px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:10px;font-weight:900}
+    .step strong{font-size:12px;display:block;margin-bottom:5px}
+    .step p{font-size:10px;color:var(--muted);margin:0;line-height:1.55}
+    .step a{color:var(--blue);font-weight:800;text-decoration:none}
+    .important-box{display:flex;gap:12px;align-items:flex-start;margin-top:15px;padding:15px 17px;background:var(--magenta-soft);border:1px solid #f1c3d8;border-radius:14px;color:#742347}
+    .important-box svg{width:20px;height:20px;flex:none;stroke:var(--magenta);fill:none;stroke-width:2}
+    .important-box strong{display:block;font-size:12px;margin-bottom:3px}
+    .important-box p{font-size:11px;margin:0;line-height:1.55}
+    .faq-list{display:grid;gap:9px}
+    details.faq{background:#fff;border:1px solid var(--line);border-radius:13px;padding:0 16px}
+    details.faq summary{cursor:pointer;list-style:none;padding:15px 24px 15px 0;font-size:12px;font-weight:800;position:relative}
+    details.faq summary::-webkit-details-marker{display:none}
+    details.faq summary:after{content:"+";position:absolute;right:0;top:11px;font-size:21px;color:var(--magenta);font-weight:500}
+    details.faq[open] summary:after{content:"−"}
+    details.faq p{font-size:11px;color:var(--muted);margin:0 0 15px;max-width:900px}
+    .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+    .contact-main{padding:24px;background:linear-gradient(125deg,#1b2e45,#25445a);color:#fff;border-radius:18px;position:relative;overflow:hidden}
+    .contact-main:after{content:"";position:absolute;width:200px;height:200px;border:1px solid rgba(255,255,255,.15);border-radius:50%;right:-50px;bottom:-120px;box-shadow:0 0 0 24px rgba(255,255,255,.035)}
+    .contact-main h3{font-size:22px;margin:0 0 8px;letter-spacing:-.03em;max-width:410px}
+    .contact-main p{font-size:12px;color:#cfdae5;max-width:440px;margin:0 0 18px}
+    .contact-side{padding:20px;background:#fff;border:1px solid var(--line);border-radius:18px}
+    .contact-side h3{margin:0 0 12px;font-size:14px}
+    .contact-link{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);text-decoration:none;font-size:11px;font-weight:750}
+    .contact-link span:last-child{color:var(--blue);font-size:10px}
+    .admin{margin-top:40px;border:1px dashed #c7d1dd;border-radius:16px;background:#f9fafc;padding:17px}
+    .admin summary{font-weight:850;font-size:12px;cursor:pointer;color:#47576b}
+    .admin p{font-size:10px;color:var(--muted);max-width:800px}
+    .admin-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+    .file-input{display:none}
+    .admin-status{font-size:10px;color:var(--green);font-weight:750}
+    footer{margin-top:50px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:#778598;font-size:10px}
+    .mobile-overlay{display:none}
+    @media(max-width:1180px){.quick-grid,.plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.filters .btn{grid-column:1/-1;justify-self:start}}
+    @media(max-width:820px){:root{--sidebar:0px}.sidebar{width:280px;transform:translateX(-105%);transition:transform .22s;box-shadow:20px 0 50px rgba(0,0,0,.2)}body.menu-open .sidebar{transform:translateX(0)}.mobile-overlay{position:fixed;inset:0;background:rgba(9,17,28,.48);z-index:45}body.menu-open .mobile-overlay{display:block}.main{margin-left:0}.menu-toggle{display:grid;place-items:center}.topbar{padding:0 18px}.content{padding:22px 18px 50px}.hero-actions{max-width:100%}.hero{display:block;min-height:0}.hero-copy{max-width:100%}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.calendar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-grid{grid-template-columns:1fr}.section{margin-top:38px}}
+    @media(max-width:560px){.topbar-title{font-size:11px}.topbar-eyebrow{font-size:9px}.topbar-actions .btn{display:none}.hero{padding:26px 22px;border-radius:20px}.hero h1{font-size:36px}.hero-actions .btn{width:100%}.quick-grid,.plan-grid,.steps,.calendar-grid{grid-template-columns:1fr}.quick-card{min-height:0}.filters{grid-template-columns:1fr}.filters .btn{grid-column:auto;width:100%}.lookup-panel{padding:14px}.section-heading{display:block}.section-heading>.btn{margin-top:12px}footer{display:block}footer span{display:block;margin-top:5px}.notice{padding:13px}.contact-main{padding:20px}.turno-alert{display:block}.turno-alert strong{display:block;margin-bottom:3px}.calendar-table-panel{padding:13px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+
+    /* Accesibilidad, legibilidad y consulta sencilla */
+    html{scroll-padding-top:100px}
+    .section{scroll-margin-top:104px}
+    p{font-size:16px;line-height:1.7}
+    .section-intro{font-size:17px;line-height:1.65;max-width:760px}
+    .hero p{font-size:18px;line-height:1.7}
+    .notice p,.turno-alert,.banner-check p,.calendar-footnote,.plan-card p,.step p,.important-box p,.faq p,.contact-main p,.admin p{font-size:16px;line-height:1.7}
+    .nav-link{font-size:15px;line-height:1.45;padding:13px 12px}
+    .brand-name{font-size:18px}
+    .brand-sub,.sidebar-bottom{font-size:14px;line-height:1.6}
+    .topbar-title{font-size:16px}
+    .btn{font-size:15px;min-height:46px;padding:12px 17px}
+    .btn-small{font-size:14px;min-height:42px}
+    .quick-card strong{font-size:17px}
+    .quick-card span:last-child{font-size:15px;line-height:1.65}
+    .howto-panel{padding:20px;margin-bottom:20px;border:1px solid #d9e4ef;border-radius:16px;background:#f7fafd}
+    .howto-panel>strong{display:block;font-size:19px;color:var(--ink);margin-bottom:14px}
+    .howto-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;list-style:none;padding:0;margin:0}
+    .howto-steps li{display:flex;gap:10px;align-items:flex-start;min-width:0}
+    .howto-steps li>span{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;background:var(--navy);color:#fff;font-size:15px;font-weight:900}
+    .howto-steps b{display:block;color:var(--ink);font-size:16px;line-height:1.4}
+    .howto-steps small{display:block;color:var(--muted);font-size:15px;line-height:1.55;margin-top:4px}
+    .howto-panel>p{font-size:16px;color:var(--muted);margin:14px 0 0;line-height:1.65}
+    .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;align-items:end}
+    .field label{display:block;font-size:14px;line-height:1.35;text-transform:none;letter-spacing:0;font-weight:800;color:#43556b;margin:0 0 8px}
+    .field input,.field select{width:100%;min-height:52px;border:1px solid #cfd9e4;border-radius:12px;background:#fff;padding:11px 14px;font-size:16px;color:var(--ink);outline:none}
+    .field input::placeholder{color:#68798d;opacity:1}
+    .field-search{grid-column:span 1}
+    .field-help{display:block;color:var(--muted);font-size:16px;line-height:1.6;margin-top:7px}
+    .results-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:20px 0 13px;color:var(--muted);font-size:16px;line-height:1.6;flex-wrap:wrap}
+    @media(max-width:600px){.results-meta{display:block;font-size:16px}.results-meta span{display:block;margin-bottom:5px}}
+    .result-count-strong{font-weight:900;color:var(--ink)}
+    .subject-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+    .subject-result-card{min-width:0;background:#fff;border:1px solid #dce4ed;border-radius:16px;padding:18px;box-shadow:0 5px 17px rgba(24,36,53,.045);display:flex;flex-direction:column;gap:14px}
+    .subject-result-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+    .subject-result-head h3{font-size:18px;line-height:1.4;margin:0 0 5px;color:#172b43;overflow-wrap:anywhere}
+    .subject-result-code{font-size:14px;color:var(--muted);font-weight:650}
+    .subject-plan-badge{display:inline-flex;max-width:44%;padding:7px 10px;border-radius:10px;background:#edf5fc;color:#1e5e8e;font-size:13px;line-height:1.4;font-weight:850;text-align:center}
+    .subject-result-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .subject-result-field{min-width:0;padding:11px 12px;border-radius:11px;background:#f6f8fa}
+    .subject-result-field span{display:block;color:#5c6d81;font-size:12px;line-height:1.35;font-weight:850;margin-bottom:5px;text-transform:uppercase;letter-spacing:.025em}
+    .subject-result-field strong{display:block;color:#20334b;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+    .subject-result-field .field-secondary{display:block;color:var(--muted);font-size:14px;line-height:1.5;margin-top:2px}
+    .subject-result-field.nrc-field{background:#f0f6fb;border:1px solid #d7e6f2}
+    .nrc-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .nrc-row strong{font-size:21px;letter-spacing:.02em}
+    .copy-nrc{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:8px 11px;min-height:40px;border:1px solid #a9c6dc;border-radius:9px;background:#fff;color:#174b72;font-size:14px;font-weight:850;cursor:pointer}
+    .copy-nrc:hover{background:#e4f0f9}
+    .copy-nrc:focus-visible{outline:3px solid #2877b8;outline-offset:2px}
+    .source-status{padding-top:10px;border-top:1px solid var(--line);color:#74500d;font-size:14px;line-height:1.55}
+    .source-status strong{font-weight:850}
+    .copy-status{min-height:24px;padding:8px 2px 0;color:#17634f;font-size:15px;font-weight:750}
+    .show-more-wrap{display:flex;justify-content:center;padding:18px 0 5px}
+    .show-more-wrap[hidden]{display:none}
+    .empty-state{padding:34px 20px;text-align:center;color:var(--muted);border:1px dashed #cbd4df;border-radius:15px;background:#fbfcfe}
+    .empty-state strong{display:block;color:var(--ink);font-size:18px;margin-bottom:7px}
+    .empty-state p{font-size:16px;max-width:560px;margin:0 auto;line-height:1.7}
+    .turno-highlight-label{font-size:14px}
+    .turno-highlight span{font-size:16px;line-height:1.65}
+    .turno-alert{font-size:16px;line-height:1.7}
+
+    .turno-alert strong{font-size:18px;line-height:1.5}
+    .turno-alert span{font-size:18px;line-height:1.7}
+    @media(max-width:600px){.turno-alert strong,.turno-alert span{font-size:17px;line-height:1.65}}
+    .calendar-table-heading h3{font-size:20px}
+    .calendar-table th{font-size:13px}
+    .calendar-table td{font-size:16px;padding:15px 14px;line-height:1.55}
+    .calendar-card .date-label{font-size:13px}
+    .calendar-card strong{font-size:19px}
+    .calendar-card p{font-size:16px;line-height:1.65}
+    .plan-card .plan-number{font-size:13px}
+    .plan-card strong{font-size:17px;line-height:1.4}
+    .plan-card p{font-size:16px;line-height:1.65}
+    .plan-card button{font-size:15px;min-height:40px}
+    .step strong{font-size:17px;line-height:1.4}
+    .step p{font-size:16px;line-height:1.7}
+    .important-box strong{font-size:16px}
+    .important-box p{font-size:16px;line-height:1.7}
+    details.faq summary{font-size:16px;line-height:1.55;padding:17px 28px 17px 0}
+    details.faq p{font-size:16px;line-height:1.7}
+    .contact-main h3{font-size:26px}
+    .contact-main p{font-size:16px;line-height:1.7}
+    .contact-side h3{font-size:18px}
+    .contact-link{font-size:15px;line-height:1.55}
+    .contact-link span:last-child{font-size:14px}
+    footer{font-size:14px;line-height:1.65}
+    .section-kicker{font-size:13px}
+    .quick-card{min-height:160px}
+    .quick-card span:last-child{font-size:15px}
+    .table-wrap{overflow:visible}
+    .subject-table{min-width:0}
+    @media(max-width:1100px){.quick-grid,.plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.howto-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.subject-results{grid-template-columns:1fr}}
+    @media(max-width:820px){:root{--sidebar:0px}.sidebar{width:290px}.main{margin-left:0}.topbar{padding:0 16px}.content{padding:22px 16px 48px}.hero-actions{max-width:100%}.hero{display:block;min-height:0}.hero-copy{max-width:100%}.contact-grid{grid-template-columns:1fr}.section{margin-top:38px}}
+    @media(max-width:600px){
+      .topbar{height:66px;padding:0 12px}.topbar-title{font-size:14px}.topbar-eyebrow{font-size:11px}.topbar-actions .btn{display:none}
+      .content{padding:18px 12px 42px}.hero{padding:25px 20px;border-radius:19px}.hero h1{font-size:clamp(31px,9vw,38px);line-height:1.1}.hero p{font-size:17px}.hero .hero-purpose{font-size:17px;line-height:1.65}.hero-note{font-size:15px;line-height:1.65}.hero-actions .btn{width:100%}
+      .quick-grid,.plan-grid,.steps,.calendar-grid{grid-template-columns:1fr}.quick-card{min-height:0;padding:17px}.section-heading{display:block}.section-heading>.btn{margin-top:12px}
+      .filters{grid-template-columns:1fr;gap:13px}.field-search{grid-column:auto}.filters .btn{width:100%}.lookup-panel{padding:14px}.field label{font-size:15px}.field input,.field select{font-size:16px;min-height:52px}
+      .howto-panel{padding:16px}.howto-steps{grid-template-columns:1fr;gap:13px}.howto-steps small{font-size:15px}.howto-panel>p{font-size:16px}
+      .subject-results{grid-template-columns:1fr;gap:12px}.subject-result-card{padding:15px;gap:12px}.subject-result-head{display:block}.subject-plan-badge{max-width:100%;margin-top:9px}.subject-result-head h3{font-size:18px}.subject-result-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.subject-result-field{padding:10px}.subject-result-field span{font-size:12px}.subject-result-field strong{font-size:16px}.subject-result-field.nrc-field{grid-column:1/-1}.nrc-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap}.nrc-row strong{font-size:22px;white-space:nowrap;margin:0}.copy-nrc{width:auto;flex:0 0 auto;font-size:15px;min-height:44px;padding:8px 14px}
+      .turno-alert{display:block;font-size:15px}.turno-alert strong{display:block;margin-bottom:5px}.calendar-table-panel{padding:12px}.calendar-table{min-width:0}.calendar-table th,.calendar-table td{padding:10px 8px;white-space:normal;overflow-wrap:anywhere}.calendar-table th{font-size:12px}.calendar-table td{font-size:14px}.calendar-table th:first-child,.calendar-table td:first-child{width:48%}
+      .contact-main{padding:20px}footer{display:block}footer span{display:block;margin-top:8px}
+      @media(max-width:380px){.nrc-row strong{font-size:19px}.copy-nrc{font-size:14px;padding:8px 10px}}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+    /* Búsqueda guiada: los tres pasos comparten la misma fila y alineación. */
+    .guided-filter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+    .guided-filter-grid .field{min-width:0;display:flex;flex-direction:column;align-self:stretch}
+    .guided-filter-grid .field label{min-height:42px;display:flex;align-items:flex-end;margin-bottom:8px;font-size:16px;line-height:1.35;text-transform:none;letter-spacing:0}
+    .guided-filter-grid select{min-height:56px;width:100%;font-size:16px;padding:12px 42px 12px 14px;border:1px solid #cbd8e5;border-radius:12px;background-color:#fff;color:var(--ink)}
+    .guided-filter-grid select:disabled{background:#f0f3f6;color:#68798d;opacity:1;cursor:not-allowed}
+    .guided-filter-grid select:focus-visible,.utility-filter-grid input:focus-visible,.utility-filter-grid select:focus-visible{outline:3px solid rgba(40,119,184,.25);outline-offset:2px;border-color:var(--blue)}
+    .guided-filter-grid .field-help{font-size:14px;line-height:1.45;min-height:40px}
+    .utility-filter-grid{display:grid;grid-template-columns:minmax(260px,1.6fr) minmax(170px,.8fr) auto;gap:13px;align-items:end;margin-top:15px;padding-top:15px;border-top:1px solid var(--line)}
+    .utility-filter-grid .field{min-width:0}
+    .utility-filter-grid .field label{font-size:14px;line-height:1.4;letter-spacing:0;text-transform:none;margin-bottom:7px}
+    .utility-filter-grid input,.utility-filter-grid select{width:100%;min-height:52px;padding:11px 13px;border:1px solid #cbd8e5;border-radius:12px;background:#fff;color:var(--ink);font-size:16px}
+    .utility-filter-grid .field-help{font-size:13px;line-height:1.45}
+    .utility-filter-grid #searchButton{min-height:52px;white-space:nowrap}
+    .subject-result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
+    .subject-result-actions button{flex:1 1 180px;min-height:46px;border-radius:11px;font-size:15px;font-weight:850;cursor:pointer}
+    .results-next-action{display:flex;justify-content:flex-end;margin:14px 0 4px}
+    .results-next-action[hidden]{display:none}
+    .results-next-action .btn{font-size:15px}
+    #resultsMeta{scroll-margin-top:112px}
+    #subjectResults,#emptySubjects{scroll-margin-top:112px}
+
+    .notice{justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+    .notice-copy{flex:1 1 520px;min-width:240px}
+    .notice-copy strong{display:block;font-size:17px;line-height:1.5;margin-bottom:5px}
+    .notice-copy p{font-size:16px;line-height:1.55;margin:0}
+    .notice .btn{flex:0 0 auto;white-space:nowrap}
+    @media(max-width:600px){.notice-copy{flex-basis:100%}.notice-copy strong{font-size:16px}.notice .btn{width:100%}}
+    .subject-result-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .subject-results[hidden]{display:none}
+    .subject-result-field.field-dates strong{font-size:15px}
+    .subject-result-field.nrc-field .nrc-row{flex-wrap:nowrap}
+    .subject-result-head h3{overflow-wrap:anywhere}
+    .add-schedule{border:1px solid #176c55;background:#e9f6f1;color:#145b48}
+    .add-schedule:hover{background:#d9f0e7}
+    .add-schedule.is-added{background:#eef1f4;border-color:#cbd4dd;color:#526276;cursor:default}
+    .add-schedule:focus-visible,.remove-schedule:focus-visible,.schedule-head-actions button:focus-visible{outline:3px solid rgba(40,119,184,.3);outline-offset:2px}
+    .schedule-builder{margin:24px 0;padding:22px;border:1px solid #d7e4ef;border-radius:18px;background:#f8fbfd;box-shadow:0 8px 22px rgba(24,36,53,.045)}
+    .schedule-builder[hidden]{display:none}
+    .schedule-builder-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:17px}
+    .schedule-builder-head h3{margin:0;color:var(--ink);font-size:24px;line-height:1.25}
+    .schedule-builder-head p{margin:6px 0 0;color:var(--muted);font-size:16px;line-height:1.55}
+    .schedule-head-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+    .schedule-count{font-size:15px;font-weight:850;color:#234c6d;background:#e8f1f8;padding:9px 12px;border-radius:10px;white-space:nowrap}
+    .schedule-week{display:block}
+    .schedule-block{margin:0 0 17px;padding:14px;border:1px solid #d8e2eb;border-radius:15px;background:#f8fafc}
+    .schedule-block:last-child{margin-bottom:0}
+    .schedule-block-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:11px;background:#eaf1f7}
+    .schedule-block-head strong{display:block;color:#203851;font-size:17px;line-height:1.35}
+    .schedule-block-head small{display:block;margin-top:3px;color:#596d82;font-size:13px;line-height:1.45}
+    .schedule-block-count{flex:0 0 auto;color:#234c6d;background:#fff;border:1px solid #d9e3ec;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:800}
+    .schedule-block-note{margin:10px 2px 0;color:#596d82;font-size:14px;line-height:1.55}
+    .schedule-block-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+    .schedule-day{min-width:0;border:1px solid #dfe7ef;border-radius:14px;background:#fff;overflow:hidden}
+    .schedule-day-head{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px 14px;background:#eef4f8;border-bottom:1px solid #dfe7ef}
+    .schedule-day-head strong{font-size:16px;color:#203851}
+    .schedule-day-head span{font-size:12px;color:#596d82}
+    .schedule-day-list{display:grid;gap:9px;padding:11px}
+    .schedule-day-empty{padding:14px;color:#6c7c8e;font-size:14px}
+    .schedule-event{position:relative;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start;padding:11px;border:1px solid #dce6ee;border-left:4px solid #2877b8;border-radius:11px;background:#fbfdff}
+    .schedule-event.has-conflict{border-color:#e7b6b6;border-left-color:#bd3333;background:#fff6f6}
+    .schedule-event-time{grid-column:1/-1;color:#145b86;font-size:16px;font-weight:900;letter-spacing:.01em}
+    .schedule-event.has-conflict .schedule-event-time{color:#a12828}
+    .schedule-event-main{min-width:0}
+    .schedule-event-main strong{display:block;color:#20334b;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+    .schedule-event-main span{display:block;margin-top:3px;color:#586a7e;font-size:13px;line-height:1.45}
+    .schedule-event-tag{display:inline-flex;margin-top:7px;padding:3px 7px;border-radius:7px;background:#fde8e8;color:#972323;font-size:12px;font-weight:850}
+    .remove-schedule{align-self:center;border:1px solid #d4dde6;border-radius:8px;background:#fff;color:#46586c;padding:7px 9px;font-size:12px;font-weight:800;cursor:pointer}
+    .remove-schedule:hover{background:#f1f4f7}
+    .schedule-conflicts{margin:0 0 14px;padding:14px 16px;border:1px solid #e5b8b8;border-radius:12px;background:#fff1f1;color:#7f2020;font-size:15px;line-height:1.55}
+    .schedule-conflicts p{margin:4px 0}
+    .schedule-conflicts ul{margin:8px 0 0;padding-left:22px}
+    .schedule-conflicts li+li{margin-top:4px}
+    .schedule-ok{margin:0 0 14px;padding:12px 15px;border:1px solid #b9ded0;border-radius:12px;background:#eef8f3;color:#175b48;font-size:15px;font-weight:750}
+    .schedule-disclaimer{margin:15px 0 0;color:#586b80;font-size:14px;line-height:1.6}
+    .schedule-status{min-height:22px;margin-top:8px;color:#17634f;font-size:14px;font-weight:750}
+    @media(max-width:1050px){.guided-filter-grid{grid-template-columns:1fr 1fr}.guided-filter-grid .field:last-child{grid-column:1/-1}.guided-filter-grid .field label{min-height:0}.utility-filter-grid{grid-template-columns:1fr 1fr}.utility-filter-grid #searchButton{width:100%}.schedule-block-days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.guided-filter-grid{grid-template-columns:1fr;gap:12px}.guided-filter-grid .field:last-child{grid-column:auto}.guided-filter-grid .field label{min-height:0;display:block;font-size:16px}.guided-filter-grid select{min-height:56px;font-size:16px}.guided-filter-grid .field-help{min-height:0}.utility-filter-grid{grid-template-columns:1fr;gap:12px}.utility-filter-grid #searchButton{width:100%}.schedule-builder{padding:15px;margin:18px 0}.schedule-builder-head{display:block}.schedule-builder-head h3{font-size:22px}.schedule-head-actions{justify-content:flex-start;margin-top:13px}.schedule-head-actions .btn{width:100%}.schedule-count{font-size:14px}.schedule-block{padding:10px}.schedule-block-head{align-items:flex-start;padding:11px}.schedule-block-head strong{font-size:16px}.schedule-block-count{font-size:11px;padding:6px 8px}.schedule-block-days{grid-template-columns:1fr;gap:10px}.schedule-event-main strong{font-size:15px}.schedule-event-time{font-size:16px}.results-next-action{justify-content:stretch}.results-next-action .btn{width:100%}.subject-result-fields{grid-template-columns:1fr 1fr}.subject-result-field.field-dates{grid-column:1/-1}.subject-result-field.nrc-field .nrc-row{display:flex;align-items:center}.copy-nrc{width:auto}}
+
+  
+    /* Portada: cuatro accesos principales, alineados y legibles en todos los dispositivos */
+    .hero-actions{grid-template-columns:repeat(2,minmax(230px,1fr));align-items:stretch}
+    .hero-actions .btn{width:100%;min-height:50px;white-space:normal;line-height:1.3}
+    @media(max-width:820px){.hero-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.hero-actions{grid-template-columns:1fr;gap:10px}.hero-actions .btn{width:100%;justify-content:space-between}.hero-date strong{font-size:24px}}
+  
+    /* Portada: botones principales con tipografía más legible */
+    .hero-actions .btn{font-size:16px!important;font-weight:800;line-height:1.4;min-height:60px;padding:15px 19px;gap:14px;letter-spacing:.05px}
+    .hero-actions .btn span{font-size:20px;line-height:1;flex:none}
+    @media(max-width:560px){.hero-actions .btn{font-size:16px!important;min-height:60px;padding:16px 17px}.hero-actions .btn span{font-size:20px}}
+}
+  
+    /* Información de encuentros sincrónicos: sección independiente y fácil de consultar. */
+    .hero-actions .btn-sync{grid-column:1/-1;justify-content:space-between;background:#fff0f6;color:#76234b;border:1px solid #f1a9c8;box-shadow:0 7px 18px rgba(217,39,120,.12)}
+    .hero-actions .btn-sync:hover{background:#ffe2ef;border-color:#e58ab4}
+    .sync-info-panel{padding:24px;display:grid;gap:18px}
+    .sync-info-lead{padding:18px 20px;border-left:5px solid var(--magenta);border-radius:12px;background:var(--magenta-soft)}
+    .sync-info-lead>strong{display:block;color:#84224f;font-size:19px;line-height:1.45;margin-bottom:8px}
+    .sync-info-lead p,.sync-info-block p,.sync-info-important p{margin:0;color:var(--ink);font-size:16px;line-height:1.7}
+    .sync-info-block{padding:0 2px}
+    .sync-info-block h3{margin:0 0 6px;color:var(--ink);font-size:18px;line-height:1.4}
+    .sync-info-important{padding:16px 18px;border:1px solid #edd69f;border-radius:12px;background:var(--amber-soft);color:#6e4c0a}
+    .sync-info-important strong{display:block;font-size:16px;margin-bottom:4px}
+    .sync-info-important p{color:#6e4c0a}
+    .sync-info-action{display:flex;justify-content:flex-start}
+    .sync-info-action .btn{font-size:15px;min-height:48px}
+    @media(max-width:600px){.hero-actions .btn-sync{grid-column:auto}.sync-info-panel{padding:15px;gap:15px}.sync-info-lead{padding:15px}.sync-info-lead>strong{font-size:17px}.sync-info-lead p,.sync-info-block p,.sync-info-important p{font-size:16px}.sync-info-block h3{font-size:17px}.sync-info-action .btn{width:100%}}
+
+    /* Video guía: espacio reservado para el tutorial de uso del portal y matrícula en Banner. */
+    .tutorial-section{margin-top:24px}
+    .tutorial-video-panel{padding:clamp(14px,2.4vw,26px)}
+    .tutorial-video-frame{position:relative;width:100%;aspect-ratio:16/9;max-height:540px;overflow:hidden;border-radius:15px;background:#18384f}
+    .tutorial-video-frame iframe,.tutorial-video-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+    .tutorial-video-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:clamp(18px,4vw,40px);text-align:center;color:#fff;background:linear-gradient(135deg,#17364d,#244e61)}
+    .tutorial-video-placeholder .tutorial-play{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.85);font-size:26px;line-height:1;padding-left:4px}
+    .tutorial-video-placeholder strong{font-size:clamp(18px,2vw,23px);line-height:1.3}
+    .tutorial-video-placeholder span{max-width:620px;color:#e6edf2;font-size:16px;line-height:1.6}
+    .tutorial-video-caption{margin:13px 2px 0;color:var(--muted);font-size:15px;line-height:1.6}
+    @media(max-width:600px){.tutorial-video-panel{padding:12px}.tutorial-video-frame{border-radius:11px}.tutorial-video-placeholder{gap:8px}.tutorial-video-placeholder .tutorial-play{width:48px;height:48px;font-size:21px}.tutorial-video-placeholder span{font-size:14px}.tutorial-video-caption{font-size:14px}}
+  </style>
+  <script>
+/* Datos del portal de rematrículas. Programación cargada desde el Excel proporcionado. */
+window.PORTAL_DATA = {
+  "periodo": "Rematrícula 2027",
+  "periodoSub": "Turno de matrícula: 14 de diciembre de 2026",
+  "fechaActualizacion": "2 de diciembre de 2026",
+  "turnoMatricula": {
+    "fecha": "14 de diciembre de 2026",
+    "aviso": "Quienes no realicen su proceso de rematrícula en la fecha asignada, podrán realizarlo del dieciocho (18) al veintidós (22) de diciembre de 2026."
+  },
+  "pagos": [
+    {
+      "actividad": "Pago rematrícula ordinaria",
+      "inicio": "9-dic-26",
+      "fin": "29-dic-26"
+    },
+    {
+      "actividad": "Pago rematrícula extraordinaria (5% de recargo)",
+      "inicio": "30-dic-26",
+      "fin": "15-ene-27"
+    },
+    {
+      "actividad": "Pago rematrícula extemporánea (10% de recargo)",
+      "inicio": "16-ene-27",
+      "fin": "22-ene-27"
+    },
+    {
+      "actividad": "Reajustes (solo para estudiantes que ya realizaron el pago de matrícula)",
+      "inicio": "25-ene-27",
+      "fin": "29-ene-27"
+    }
+  ],
+  "calendario": [
+    {
+      "tipo": "Inicio de clases",
+      "fecha": "1 de febrero de 2027",
+      "detalle": "Inicio de actividades académicas."
+    },
+    {
+      "tipo": "Finalización de clases",
+      "fecha": "28 de mayo de 2027",
+      "detalle": "Finalización de actividades académicas."
+    }
+  ],
+  "fuenteProgramacion": {
+    "archivo": "Cohorte A-Pénsum 20143.xlsx",
+    "totalRegistros": 62,
+    "planesIncluidos": [
+      "Profesional regular",
+      "Tecnólogo regular"
+    ],
+    "notaBloques": "El archivo fuente clasifica las secciones en Bloque 1 y Bloque 2.",
+    "notaFechas": "Las fechas de inicio y finalización de cada sección se conservan según el archivo fuente.",
+    "notaPlanes": "La programación del pénsum 201403 incluye los niveles Tecnólogo regular y Profesional regular.",
+    "registrosSinBloque": 0,
+    "asignaturasDistintas": 15,
+    "nrcUnicos": 62,
+    "conteoPorPlan": {
+      "Profesional regular": 11,
+      "Tecnólogo regular": 51
+    }
+  },
+  "materias": [
+    {
+      "codigo": "ECA80105",
+      "asignatura": "Gestión por competencias",
+      "creditos": "3",
+      "semestre": "VI",
+      "plan": "Tecnólogo regular",
+      "grupo": "601",
+      "nrc": "10269",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Martes",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Martes",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80100",
+      "asignatura": "Aseguramiento de la Calidad e Indicadores de Gestión",
+      "creditos": "3",
+      "semestre": "VI",
+      "plan": "Tecnólogo regular",
+      "grupo": "601",
+      "nrc": "10270",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Jueves",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Jueves",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80113",
+      "asignatura": "Gerencia del Talento Humano",
+      "creditos": "3",
+      "semestre": "VII",
+      "plan": "Profesional regular",
+      "grupo": "701",
+      "nrc": "9246",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Jueves",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Jueves",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "HUM80068",
+      "asignatura": "Ética Profesional",
+      "creditos": "2",
+      "semestre": "VII",
+      "plan": "Profesional regular",
+      "grupo": "701",
+      "nrc": "10144",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Martes",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Martes",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80106",
+      "asignatura": "Derecho Comercial y Laboral",
+      "creditos": "2",
+      "semestre": "VII",
+      "plan": "Profesional regular",
+      "grupo": "701",
+      "nrc": "9247",
+      "bloque": "2",
+      "bloqueTexto": "Bloque 2",
+      "fechaInicio": "2027-04-05",
+      "fechaFin": "2027-05-31",
+      "vigencia": "5 abr 2027 – 31 may 2027",
+      "dia": "Miércoles",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80110",
+      "asignatura": "Diagnóstico Empresarial",
+      "creditos": "4",
+      "semestre": "VII",
+      "plan": "Profesional regular",
+      "grupo": "701",
+      "nrc": "9248",
+      "bloque": "2",
+      "bloqueTexto": "Bloque 2",
+      "fechaInicio": "2027-04-05",
+      "fechaFin": "2027-05-31",
+      "vigencia": "5 abr 2027 – 31 may 2027",
+      "dia": "Jueves",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Jueves",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80108",
+      "asignatura": "Gerencia de Mercadeo",
+      "creditos": "4",
+      "semestre": "VII",
+      "plan": "Profesional regular",
+      "grupo": "701",
+      "nrc": "9249",
+      "bloque": "2",
+      "bloqueTexto": "Bloque 2",
+      "fechaInicio": "2027-04-05",
+      "fechaFin": "2027-05-31",
+      "vigencia": "5 abr 2027 – 31 may 2027",
+      "dia": "Martes",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Martes",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80138",
+      "asignatura": "Optativa II -C Gestión de la Cadena de Abastecimiento (ELECTIVA)",
+      "creditos": "2",
+      "semestre": "VII",
+      "plan": "Profesional regular",
+      "grupo": "701",
+      "nrc": "9250",
+      "bloque": "2",
+      "bloqueTexto": "Bloque 2",
+      "fechaInicio": "2027-04-05",
+      "fechaFin": "2027-05-31",
+      "vigencia": "5 abr 2027 – 31 may 2027",
+      "dia": "Miércoles",
+      "horario": "20:00-21:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "20:00-21:00"
+        }
+      ]
+    },
+    {
+      "codigo": "EDU80125",
+      "asignatura": "Gerencia de Información y Tecnología",
+      "creditos": "4",
+      "semestre": "VIII",
+      "plan": "Profesional regular",
+      "grupo": "801",
+      "nrc": "9251",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Viernes",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Viernes",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80717",
+      "asignatura": "Negocios Internacionales",
+      "creditos": "3",
+      "semestre": "VIII",
+      "plan": "Profesional regular",
+      "grupo": "801",
+      "nrc": "9302",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Miércoles",
+      "horario": "20:00-21:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "20:00-21:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80117",
+      "asignatura": "Estrategias Gerenciales",
+      "creditos": "4",
+      "semestre": "VIII",
+      "plan": "Profesional regular",
+      "grupo": "801",
+      "nrc": "9301",
+      "bloque": "2",
+      "bloqueTexto": "Bloque 2",
+      "fechaInicio": "2027-04-05",
+      "fechaFin": "2027-05-31",
+      "vigencia": "5 abr 2027 – 31 may 2027",
+      "dia": "Martes",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Martes",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80115",
+      "asignatura": "Gerencia del Desarrollo Sostenible",
+      "creditos": "3",
+      "semestre": "VIII",
+      "plan": "Profesional regular",
+      "grupo": "801",
+      "nrc": "9402",
+      "bloque": "2",
+      "bloqueTexto": "Bloque 2",
+      "fechaInicio": "2027-04-05",
+      "fechaFin": "2027-05-31",
+      "vigencia": "5 abr 2027 – 31 may 2027",
+      "dia": "Martes",
+      "horario": "20:00-21:00",
+      "horarios": [
+        {
+          "dia": "Martes",
+          "hora": "20:00-21:00"
+        }
+      ]
+    },
+    {
+      "codigo": "IPA80860",
+      "asignatura": "Proyecto de Investigación",
+      "creditos": "2",
+      "semestre": "VIII",
+      "plan": "Profesional regular",
+      "grupo": "801",
+      "nrc": "9403",
+      "bloque": "2",
+      "bloqueTexto": "Bloque 2",
+      "fechaInicio": "2027-04-05",
+      "fechaFin": "2027-05-31",
+      "vigencia": "5 abr 2027 – 31 may 2027",
+      "dia": "Miércoles",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00184",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "851",
+      "nrc": "9505",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Jueves",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Jueves",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00185",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "852",
+      "nrc": "9506",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Jueves",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Jueves",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00186",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "853",
+      "nrc": "9507",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Jueves",
+      "horario": "20:00-21:00",
+      "horarios": [
+        {
+          "dia": "Jueves",
+          "hora": "20:00-21:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00187",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "854",
+      "nrc": "9522",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Miércoles",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00188",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "855",
+      "nrc": "9523",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Miércoles",
+      "horario": "20:00-21:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "20:00-21:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00189",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "856",
+      "nrc": "9524",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Jueves",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Jueves",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00190",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "857",
+      "nrc": "9525",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Jueves",
+      "horario": "20:00-21:00",
+      "horarios": [
+        {
+          "dia": "Jueves",
+          "hora": "20:00-21:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00191",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "858",
+      "nrc": "9526",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Jueves",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Jueves",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00192",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "859",
+      "nrc": "9527",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Miércoles",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00193",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "860",
+      "nrc": "9528",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Miércoles",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00194",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "861",
+      "nrc": "9595",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Jueves",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Jueves",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00195",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "862",
+      "nrc": "9596",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Jueves",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Jueves",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00196",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "863",
+      "nrc": "9597",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Jueves",
+      "horario": "20:00-21:00",
+      "horarios": [
+        {
+          "dia": "Jueves",
+          "hora": "20:00-21:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00197",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "864",
+      "nrc": "9598",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Martes",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Martes",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00198",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "865",
+      "nrc": "9599",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Martes",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Martes",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00199",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "866",
+      "nrc": "9600",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Jueves",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Jueves",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00200",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "867",
+      "nrc": "9601",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Jueves",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Jueves",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00201",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "868",
+      "nrc": "9602",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Jueves",
+      "horario": "20:00-21:00",
+      "horarios": [
+        {
+          "dia": "Jueves",
+          "hora": "20:00-21:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00202",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "869",
+      "nrc": "9603",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Miércoles",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00203",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "870",
+      "nrc": "9604",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Miércoles",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00204",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "871",
+      "nrc": "9605",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Miércoles",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00205",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "872",
+      "nrc": "9606",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Miércoles",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00206",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "873",
+      "nrc": "9607",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Miércoles",
+      "horario": "20:00-21:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "20:00-21:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00207",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "874",
+      "nrc": "9608",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Martes",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Martes",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00208",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "875",
+      "nrc": "9609",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Martes",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Martes",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00209",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "876",
+      "nrc": "9610",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Martes",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Martes",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00210",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "877",
+      "nrc": "9611",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Martes",
+      "horario": "20:00-21:00",
+      "horarios": [
+        {
+          "dia": "Martes",
+          "hora": "20:00-21:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00211",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "878",
+      "nrc": "9612",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Martes",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Martes",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00212",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "879",
+      "nrc": "9613",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Miércoles",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00213",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "880",
+      "nrc": "9614",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Miércoles",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00214",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "881",
+      "nrc": "9615",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Miércoles",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00215",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "882",
+      "nrc": "9616",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Miércoles",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00216",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "883",
+      "nrc": "9617",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Miércoles",
+      "horario": "20:00-21:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "20:00-21:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00217",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "884",
+      "nrc": "9618",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Jueves",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Jueves",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00218",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "885",
+      "nrc": "9619",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Jueves",
+      "horario": "20:00-21:00",
+      "horarios": [
+        {
+          "dia": "Jueves",
+          "hora": "20:00-21:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00219",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "886",
+      "nrc": "9620",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Jueves",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Jueves",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00220",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "887",
+      "nrc": "9621",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Martes",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Martes",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00221",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "888",
+      "nrc": "9622",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Martes",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Martes",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00222",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "889",
+      "nrc": "9623",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Miércoles",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00223",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "890",
+      "nrc": "9624",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Miércoles",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00224",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "891",
+      "nrc": "9625",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Jueves",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Jueves",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00225",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "892",
+      "nrc": "9626",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Miércoles",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80094 / ECA00226",
+      "asignatura": "Auditoría Administrativa/ Simulación organizacional",
+      "creditos": "3",
+      "semestre": "V",
+      "plan": "Tecnólogo regular",
+      "grupo": "893",
+      "nrc": "9627",
+      "bloque": "1",
+      "bloqueTexto": "Bloque 1",
+      "fechaInicio": "2027-02-01",
+      "fechaFin": "2027-04-05",
+      "vigencia": "1 feb 2027 – 5 abr 2027",
+      "dia": "Lunes",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Lunes",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80139 / CSC00112",
+      "asignatura": "Optativa III -A Comportamiento al Consumidor (ELECTIVA) / Comportamiento del consumidor",
+      "creditos": "2",
+      "semestre": "VI",
+      "plan": "Tecnólogo regular",
+      "grupo": "451",
+      "nrc": "9340",
+      "bloque": "2",
+      "bloqueTexto": "Bloque 2",
+      "fechaInicio": "2027-04-05",
+      "fechaFin": "2027-05-31",
+      "vigencia": "5 abr 2027 – 31 may 2027",
+      "dia": "Jueves",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Jueves",
+          "hora": "19:00-20:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80139 / CSC00113",
+      "asignatura": "Optativa III -A Comportamiento al Consumidor (ELECTIVA) / Comportamiento del consumidor",
+      "creditos": "2",
+      "semestre": "VI",
+      "plan": "Tecnólogo regular",
+      "grupo": "452",
+      "nrc": "9341",
+      "bloque": "2",
+      "bloqueTexto": "Bloque 2",
+      "fechaInicio": "2027-04-05",
+      "fechaFin": "2027-05-31",
+      "vigencia": "5 abr 2027 – 31 may 2027",
+      "dia": "Jueves",
+      "horario": "20:00-21:00",
+      "horarios": [
+        {
+          "dia": "Jueves",
+          "hora": "20:00-21:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80139 / CSC00114",
+      "asignatura": "Optativa III -A Comportamiento al Consumidor (ELECTIVA) / Comportamiento del consumidor",
+      "creditos": "2",
+      "semestre": "VI",
+      "plan": "Tecnólogo regular",
+      "grupo": "453",
+      "nrc": "9310",
+      "bloque": "2",
+      "bloqueTexto": "Bloque 2",
+      "fechaInicio": "2027-04-05",
+      "fechaFin": "2027-05-31",
+      "vigencia": "5 abr 2027 – 31 may 2027",
+      "dia": "Miércoles",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80139 / CSC00115",
+      "asignatura": "Optativa III -A Comportamiento al Consumidor (ELECTIVA) / Comportamiento del consumidor",
+      "creditos": "2",
+      "semestre": "VI",
+      "plan": "Tecnólogo regular",
+      "grupo": "454",
+      "nrc": "9309",
+      "bloque": "2",
+      "bloqueTexto": "Bloque 2",
+      "fechaInicio": "2027-04-05",
+      "fechaFin": "2027-05-31",
+      "vigencia": "5 abr 2027 – 31 may 2027",
+      "dia": "Miércoles",
+      "horario": "20:00-21:00",
+      "horarios": [
+        {
+          "dia": "Miércoles",
+          "hora": "20:00-21:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80139 / CSC00116",
+      "asignatura": "Optativa III -A Comportamiento al Consumidor (ELECTIVA) / Comportamiento del consumidor",
+      "creditos": "2",
+      "semestre": "VI",
+      "plan": "Tecnólogo regular",
+      "grupo": "455",
+      "nrc": "9308",
+      "bloque": "2",
+      "bloqueTexto": "Bloque 2",
+      "fechaInicio": "2027-04-05",
+      "fechaFin": "2027-05-31",
+      "vigencia": "5 abr 2027 – 31 may 2027",
+      "dia": "Jueves",
+      "horario": "18:00-19:00",
+      "horarios": [
+        {
+          "dia": "Jueves",
+          "hora": "18:00-19:00"
+        }
+      ]
+    },
+    {
+      "codigo": "ECA80139 / CSC00117",
+      "asignatura": "Optativa III -A Comportamiento al Consumidor (ELECTIVA) / Comportamiento del consumidor",
+      "creditos": "2",
+      "semestre": "VI",
+      "plan": "Tecnólogo regular",
+      "grupo": "456",
+      "nrc": "9149",
+      "bloque": "2",
+      "bloqueTexto": "Bloque 2",
+      "fechaInicio": "2027-04-05",
+      "fechaFin": "2027-05-31",
+      "vigencia": "5 abr 2027 – 31 may 2027",
+      "dia": "Lunes",
+      "horario": "19:00-20:00",
+      "horarios": [
+        {
+          "dia": "Lunes",
+          "hora": "19:00-20:00"
+        }
+      ]
+    }
+  ]
+};
+
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+      <div class="brand">
+        <div class="brand-kicker">Portal informativo</div>
+        <div class="brand-name">ADMINISTRACIÓN DE EMPRESAS VIRTUAL</div>
+        <div class="brand-sub">Proceso de rematrículas pénsum 201403</div>
+      </div>
+      <div class="nav-label">Explora el portal</div>
+      <nav class="nav-list">
+        <a class="nav-link active" href="#inicio"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Inicio</a>
+        <a class="nav-link" href="#video"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span>Video guía</a>
+        <a class="nav-link" href="#calendario"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>Calendario académico</a>
+        <a class="nav-link" href="#materias"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 4.5v17M8 6h8M8 10h8"/></svg></span>Encuentra tus materias</a>
+        <a class="nav-link" href="#sincronicos"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M16.5 3.8 18 2.5M7.5 3.8 6 2.5"/></svg></span>Encuentros sincrónicos 2027</a>
+        <a class="nav-link" href="#planes"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 5.5 12 2l9 3.5-9 3.5zM3 12l9 3.5 9-3.5M3 18l9 4 9-4"/></svg></span>Planes académicos</a>
+        <a class="nav-link" href="#banner"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h4"/></svg></span>Guía de Banner</a>
+        <a class="nav-link" href="#preguntas"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.1 1.2-2 1.4-2 3M12 17.5h.01"/></svg></span>Preguntas frecuentes</a>
+        <a class="nav-link" href="#contacto"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/></svg></span>Contacto</a>
+      </nav>
+    </aside>
+    <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
+    <main class="main" id="contenido">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <div><div class="topbar-eyebrow">Areandina · Modalidad virtual</div><div class="topbar-title">Información para tu rematrícula</div></div>
+        </div>
+        <div class="topbar-actions"><a class="btn btn-primary btn-small" href="https://estudiantes.areandina.edu.co/ssomanager/saml/login?relayState=/c/auth/SSB" target="_blank" rel="noopener">Realizar inscripción en Banner <span aria-hidden="true">↗</span></a></div>
+      </header>
+      <div class="content">
+        <section class="hero" id="inicio" aria-labelledby="heroTitle">
+          <div class="hero-copy">
+            <h1 id="heroTitle">Rematrícula 2027</h1>
+            <div class="hero-date" aria-label="Turno de matrícula: 14 de diciembre de 2026">
+              <span>Turno de matrícula</span>
+              <strong>14 de diciembre de 2026</strong>
+            </div>
+            <div class="hero-purpose-group">
+              <p class="hero-purpose">Consulta las asignaturas según tu plan académico e identifica los NRC disponibles, revisa los horarios de los encuentros sincrónicos y prepara tu inscripción antes de ingresar a Banner.</p>
+              <p class="hero-purpose hero-banner-reminder"><strong>Recuerda que la inscripción oficial y la disponibilidad de cupos se confirman directamente en Banner.</strong></p>
+            </div>
+            <div class="hero-actions" aria-label="Accesos principales">
+              <a class="btn btn-light" href="#calendario">Calendario académico <span aria-hidden="true">→</span></a>
+              <a class="btn btn-light" href="#planes">Identifica tu ruta académica <span aria-hidden="true">→</span></a>
+              <a class="btn btn-primary" href="#materias">Encuentra tus asignaturas <span aria-hidden="true">→</span></a>
+              <a class="btn btn-light" href="#banner">Instructivo: inscripción en Banner <span aria-hidden="true">→</span></a>
+              <a class="btn btn-sync" href="#sincronicos">Encuentros sincrónicos 2027 <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </section>
+
+
+
+        <div class="notice" role="note">
+          <svg viewBox="0 0 24 24"><path d="M12 3 22 20H2z"/><path d="M12 9v5M12 17h.01"/></svg>
+          <div class="notice-copy"><strong>Antes de iniciar, consulta en Banner tu turno de inscripción, posibles bloqueos o retenciones y el estado de tu plan académico.</strong></div>
+          <a class="btn btn-primary btn-small" href="https://estudiantes.areandina.edu.co/ssomanager/saml/login?relayState=/c/auth/SSB" target="_blank" rel="noopener">Consultar en Banner ↗</a>
+        </div>
+
+        <section class="section tutorial-section" id="video" aria-labelledby="videoTitle">
+          <div class="section-heading">
+            <div>
+              <div class="section-kicker">Guía paso a paso</div>
+              <h2 id="videoTitle">Aprende a preparar tu rematrícula</h2>
+              <p class="section-intro">En este video encontrarás cómo usar el portal para consultar tus asignaturas, elegir secciones y organizar tu horario de prueba, y cómo realizar después la inscripción oficial en Banner.</p>
+            </div>
+          </div>
+          <div class="panel tutorial-video-panel">
+            <!-- Cuando el video esté disponible, reemplaza el bloque tutorial-video-placeholder por un iframe de YouTube (URL de inserción /embed/) o un elemento video con el archivo autorizado. -->
+            <div class="tutorial-video-frame" id="tutorialVideoFrame" aria-label="Espacio reservado para el video tutorial de rematrícula">
+              <div class="tutorial-video-placeholder">
+                <div class="tutorial-play" aria-hidden="true">▶</div>
+                <strong>Video tutorial de rematrícula</strong>
+                <span>Aquí se explicará cómo consultar las asignaturas y los NRC, preparar un horario de prueba y completar la inscripción oficial en Banner.</span>
+              </div>
+            </div>
+            <p class="tutorial-video-caption">La preparación del horario se realiza en este portal. La inscripción oficial de las asignaturas se completa directamente en Banner.</p>
+          </div>
+        </section>
+
+        <section class="section" id="materias" aria-labelledby="materiasTitle">
+          <div class="section-heading"><div><div class="section-kicker">Consulta académica</div><h2 id="materiasTitle">Encuentra tus materias</h2><p class="section-intro">Selecciona tu plan, semestre y asignatura para consultar las secciones, comparar horarios y preparar tu inscripción en Banner.</p></div><button class="btn btn-light btn-small" id="clearFilters" type="button">Limpiar filtros</button></div>
+          <div class="panel lookup-panel">
+            <div class="howto-panel" aria-label="Pasos para encontrar una asignatura">
+              <strong>Cómo encontrar tu asignatura</strong>
+              <ol class="howto-steps">
+                <li><span>1</span><div><b>Elige tu plan académico</b><small>Selecciona Tecnólogo regular o Profesional regular, según el nivel que cursas.</small></div></li>
+                <li><span>2</span><div><b>Selecciona tu semestre</b><small>Verás únicamente los semestres disponibles para el plan elegido.</small></div></li>
+                <li><span>3</span><div><b>Elige la asignatura</b><small>La lista se completa con las materias de tu plan y semestre.</small></div></li>
+                <li><span>4</span><div><b>Compara las secciones</b><small>Añade las secciones a tu horario de prueba y revisa si coinciden antes de copiar los NRC a Banner.</small></div></li>
+              </ol>
+              <p>El <b>NRC</b> es el número que identifica la sección que vas a buscar en Banner.</p>
+            </div>
+<div class="guided-filter-grid" id="guidedFilterGrid" aria-label="Selecciona tu asignatura en tres pasos">
+              <div class="field">
+                <label for="filterPlan">1. Mi plan académico</label>
+                <select id="filterPlan">
+                  <option value="">Selecciona tu plan</option>
+                  <option value="Tecnólogo regular">Tecnólogo regular</option>
+                  <option value="Profesional regular">Profesional regular</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="filterSemester">2. Mi semestre</label>
+                <select id="filterSemester" disabled>
+                  <option value="">Primero selecciona tu plan</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="filterSubject">3. Asignatura que necesitas</label>
+                <select id="filterSubject" disabled>
+                  <option value="">Primero selecciona plan y semestre</option>
+                </select>
+                <small class="field-help" id="subjectHelp">Elige una asignatura para ver sus secciones y horarios.</small>
+              </div>
+            </div>
+            <div class="utility-filter-grid">
+              <div class="field">
+                <label for="searchText">Buscar por nombre, código o NRC (opcional)</label>
+                <input id="searchText" type="search" placeholder="Nombre, código o NRC" autocomplete="off" aria-describedby="searchHelp">
+                <small class="field-help" id="searchHelp">Úsala si ya conoces el nombre de la asignatura, el código o el NRC.</small>
+              </div>
+              <div class="field"><label for="filterDay">Día de clase</label><select id="filterDay"><option value="">Todos los días</option><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option></select></div>
+              <button class="btn btn-dark" id="searchButton" type="button">Buscar secciones <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="results-meta" id="resultsMeta"><span id="resultCount" aria-live="polite">Selecciona tu plan, semestre y asignatura; luego pulsa «Buscar secciones».</span></div>
+            <div class="schedule-builder" id="scheduleSummary" hidden aria-live="polite">
+              <div class="schedule-builder-head">
+                <div>
+                  <span class="section-kicker">Planeación previa</span>
+                  <h3>Horario de prueba</h3>
+                  <p>Organiza aquí las secciones que estás considerando. Este horario te ayuda a prepararte; no registra ni reserva asignaturas.</p>
+                </div>
+                <div class="schedule-head-actions">
+                  <span class="schedule-count" id="scheduleCount">0 secciones seleccionadas</span>
+                  <button class="btn btn-light btn-small" id="findAnotherFromSchedule" type="button">Buscar otra asignatura</button>
+                  <button class="btn btn-light btn-small" id="clearSchedule" type="button">Vaciar horario</button>
+                </div>
+              </div>
+              <div class="schedule-conflicts" id="scheduleConflicts" hidden role="alert">
+                <strong>Coincidencias de horario detectadas.</strong>
+                <p>Esta alerta es orientativa y no significa necesariamente que Banner bloquee la inscripción. Los encuentros de Inglés se comparan con los del Bloque 1 y el Bloque 2 porque se cursa durante todo el semestre. El Bloque 1 y el Bloque 2 se comparan por separado entre sí.</p>
+                <ul id="scheduleConflictList"></ul>
+              </div>
+              <div class="schedule-ok" id="scheduleNoConflicts" hidden role="status">No detectamos cruces entre los horarios seleccionados.</div>
+              <div class="schedule-week" id="scheduleWeek"></div>
+              <p class="schedule-disclaimer"><strong>Recuerda:</strong> este es un horario de prueba para organizar tu matrícula antes de ingresar a Banner. Las coincidencias de encuentros sincrónicos son orientativas y no representan por sí solas un bloqueo de inscripción. No inscribe materias, no reserva cupos ni genera recibos. Si eliges otra sección de la misma asignatura, se reemplazará la anterior. La selección se conserva mientras esta página permanezca abierta.</p>
+              <div class="schedule-status" id="scheduleStatus" role="status" aria-live="polite"></div>
+            </div>
+            <div class="subject-results" id="subjectResults" aria-live="polite" aria-label="Resultados de asignaturas y secciones"></div>
+            <div class="empty-state" id="emptySubjects" style="display:none"><div class="empty-icon"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 10h5M10.5 7.5v5"/></svg></div><strong>No encontramos secciones con esos filtros</strong><p>Verifica que hayas seleccionado el plan, semestre y asignatura correctos. También puedes revisar la escritura del nombre o buscar por código o NRC.</p></div>
+            <div class="results-next-action" id="resultsNextAction" hidden><button class="btn btn-light" id="findAnotherFromResults" type="button">Buscar otra asignatura</button></div>
+            <div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div>
+            <div class="show-more-wrap" id="showMoreWrap" hidden><button class="btn btn-light btn-small" id="showMore" type="button">Mostrar más secciones</button></div>
+          </div>
+        </section>
+
+        <section class="section" id="sincronicos" aria-labelledby="syncTitle">
+          <div class="section-heading">
+            <div>
+              <div class="section-kicker">Organiza tu tiempo</div>
+              <h2 id="syncTitle">Encuentros sincrónicos 2027: información importante</h2>
+              <p class="section-intro">Conoce dónde consultar los horarios y cómo tenerlos en cuenta al preparar tu rematrícula.</p>
+            </div>
+          </div>
+          <div class="panel sync-info-panel">
+            <div class="sync-info-lead">
+              <strong>¡Ahora podrás consultar los horarios de los encuentros sincrónicos directamente en Banner!</strong>
+              <p>Durante el proceso de inscripción de asignaturas, Banner mostrará los horarios programados para los encuentros sincrónicos de cada grupo. Esta información te permitirá conocer la programación y organizar mejor tu tiempo.</p>
+            </div>
+            <div class="sync-info-block">
+              <h3>¿Qué pasa si los horarios coinciden?</h3>
+              <p><strong>Ten presente que estos horarios son informativos:</strong> si seleccionas varias asignaturas cuyos encuentros sincrónicos coinciden, esto no generará un bloqueo ni impedirá completar tu inscripción.</p>
+            </div>
+            <div class="sync-info-block">
+              <h3>¿Debo conectarme a todos los encuentros?</h3>
+              <p>Esto se debe a la flexibilidad de nuestra modalidad virtual. No tenemos clases presenciales ni sesiones en vivo de asistencia obligatoria como condición general; los encuentros sincrónicos son espacios de interacción y acompañamiento con los docentes. Puedes participar en vivo o consultar posteriormente la grabación para desarrollar tus actividades académicas.</p>
+            </div>
+            <div class="sync-info-block">
+              <h3>¿Cómo puedo comunicarme con mis docentes?</h3>
+              <p>También puedes comunicarte con tus docentes a través de la mensajería de Canvas.</p>
+            </div>
+            <div class="sync-info-important">
+              <strong>Importante</strong>
+              <p>Algunas asignaturas, como los niveles de Inglés, pueden tener condiciones específicas de asistencia. Estas condiciones se explicarán durante el primer encuentro sincrónico de cada asignatura.</p>
+            </div>
+            <div class="sync-info-action">
+              <a class="btn btn-primary" href="https://estudiantes.areandina.edu.co/ssomanager/saml/login?relayState=/c/auth/SSB" target="_blank" rel="noopener">Consultar horarios en Banner <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="calendario" aria-labelledby="calendarTitle">
+          <div class="section-heading"><div><div class="section-kicker">Fechas importantes</div><h2 id="calendarTitle">Calendario de rematrículas</h2><p class="section-intro">Consulta tu turno, las fechas habilitadas para realizar la rematrícula y los plazos de pago para estudiantes antiguos.</p></div></div>
+
+          <div class="turno-highlight">
+            <div class="turno-highlight-label">Turno de matrícula</div>
+            <strong id="turnoFecha">14 de diciembre de 2026</strong>
+            <span>Fecha asignada para realizar tu proceso de rematrícula.</span>
+          </div>
+          <div class="turno-alert" role="note">
+            <strong>Importante:</strong>
+            <span id="turnoAviso">Quienes no realicen su proceso de rematrícula en la fecha asignada, podrán realizarlo del dieciocho (18) al veintidós (22) de diciembre de 2026.</span>
+          </div>
+
+
+          <div class="calendar-table-panel">
+            <div class="calendar-table-heading">
+              <div><span class="section-kicker">Estudiantes antiguos</span><h3>Actividades de rematrícula y fechas de pago</h3></div>
+            </div>
+            <div class="table-wrap">
+              <table class="calendar-table" aria-label="Actividades de estudiantes antiguos y fechas de pago">
+                <thead><tr><th>Actividades estudiantes antiguos</th><th>Fecha inicio</th><th>Fecha fin</th></tr></thead>
+                <tbody id="paymentRows">
+                  <tr><td>Pago rematrícula ordinaria</td><td>9-dic-26</td><td>29-dic-26</td></tr>
+                  <tr><td>Pago rematrícula extraordinaria (5% de recargo)</td><td>30-dic-26</td><td>15-ene-27</td></tr>
+                  <tr><td>Pago rematrícula extemporánea (10% de recargo)</td><td>16-ene-27</td><td>22-ene-27</td></tr>
+                  <tr><td>Reajustes</td><td>25-ene-27</td><td>29-ene-27</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="turno-alert" role="note"><strong>Reajustes:</strong><span>Del 25 al 29 de enero de 2027. Este proceso solo aplica para estudiantes que ya realizaron el pago de la matrícula.</span></div>
+          <div class="calendar-grid" id="calendarGrid">
+            <article class="calendar-card"><span class="date-label">Inicio de clases</span><strong>1 de febrero de 2027</strong><p>Inicio de actividades académicas.</p></article>
+            <article class="calendar-card"><span class="date-label">Finalización de clases</span><strong>28 de mayo de 2027</strong><p>Finalización de actividades académicas.</p></article>
+          </div>
+          <div class="calendar-footnote"><strong>Nota:</strong> Las fechas de pago indicadas no aplican a los programas de Enfermería y Medicina de Valledupar. Los reajustes solo aplican a estudiantes que ya realizaron el pago de la matrícula.</div>
+        </section>
+
+        <section class="section" id="planes" aria-labelledby="plansTitle">
+          <div class="section-heading"><div><div class="section-kicker">Tu ruta de formación</div><h2 id="plansTitle">Selecciona tu plan académico</h2><p class="section-intro">Consulta la ruta que corresponde a tu ingreso y a tu historial académico. Si tienes homologaciones, revisa el acta correspondiente.</p></div></div>
+          <div class="plan-grid">
+            <article class="plan-card"><span class="plan-number">01 · Convenio SENA Tecnólogo</span><strong>Ingreso como tecnólogo del SENA o estudiante de Fuerzas Militares</strong><p>En el pénsum 201403, esta ruta corresponde a los semestres V y VI y utiliza la programación de Tecnólogo regular.</p><button type="button" data-plan="Tecnólogo regular">Consultar materias →</button></article>
+            <article class="plan-card"><span class="plan-number">02 · Profesional regular</span><strong>VII y VIII semestre</strong><p>Consulta las asignaturas, secciones y NRC programados para el nivel Profesional regular del pénsum 201403.</p><button type="button" data-plan="Profesional regular">Consultar materias →</button></article>
+          </div>
+          <div class="important-box"><svg viewBox="0 0 24 24"><path d="M12 3 22 20H2z"/><path d="M12 9v5M12 17h.01"/></svg><div><strong>Importante: identifica tu ruta de ingreso</strong><p>Si ingresaste como tecnólogo del SENA o perteneces a Fuerzas Militares, selecciona la ruta 01 · Convenio SENA Tecnólogo. Para esta versión del pénsum 201403, el buscador consultará la programación de Tecnólogo regular de los semestres V y VI. Verifica tu historial académico antes de preparar la inscripción.</p></div></div>
+        </section>
+
+        <section class="section" id="banner" aria-labelledby="bannerTitle">
+          <div class="section-heading"><div><div class="section-kicker">Registro oficial</div><h2 id="bannerTitle">Realiza tu inscripción oficial en Banner</h2><p class="section-intro">Cuando termines tu horario de prueba y tengas identificados los NRC, ingresa a Banner para registrar oficialmente tus asignaturas.</p></div><a class="btn btn-primary btn-small" href="https://estudiantes.areandina.edu.co/ssomanager/saml/login?relayState=/c/auth/SSB" target="_blank" rel="noopener">Ir a Banner para inscribirme ↗</a></div>
+          <div class="steps">
+            <article class="step"><strong>Consulta tu turno</strong><p>Antes de la matrícula, ingresa a Banner y selecciona «Prepararse para inscripción». Revisa turno, bloqueos o retenciones y tu plan académico.</p></article>
+            <article class="step"><strong>Ingresa a Banner</strong><p>Accede al portal institucional con tu usuario y contraseña. Dirígete a los servicios de <b>Alumnos</b>.</p></article>
+            <article class="step"><strong>Abre la inscripción</strong><p>Ubica la opción <b>Inscripción</b> y selecciona <b>Inscribirse a clases</b>.</p></article>
+            <article class="step"><strong>Selecciona periodo y plan</strong><p>Escoge el periodo habilitado y el plan de estudios que te corresponde.</p></article>
+            <article class="step"><strong>Busca las asignaturas</strong><p>En <b>Proyecciones</b> consulta las materias según tu plan y avance. En <b>Encontrar clases</b> localiza las materias, secciones y NRC.</p></article>
+            <article class="step"><strong>Verifica las secciones</strong><p>Selecciona «Ver secciones» para revisar detalles del curso. Confirma el nombre de la asignatura y el NRC antes de agregarlo.</p></article>
+            <article class="step"><strong>Agrega y revisa el resumen</strong><p>Agrega cada asignatura y verifica que aparezca en el resumen. Si una sección no tiene cupo, consulta otra opción disponible.</p></article>
+            <article class="step"><strong>Finaliza el registro</strong><p>Cuando hayas agregado todas las asignaturas correspondientes y revisado el resumen, utiliza «Finalizar proceso de registro». Ten presente que al hacerlo ya no podrás modificar la inscripción.</p></article>
+            <article class="step"><strong>Confirma y genera el pago</strong><p>Verifica las materias en «Ver información de inscripción». Después ingresa a Alumnos / Cuentas de alumno / Generar orden de pago.</p></article>
+          </div>
+          <div class="important-box"><svg viewBox="0 0 24 24"><path d="M12 3 22 20H2z"/><path d="M12 9v5M12 17h.01"/></svg><div><strong>Importante: revisa todo antes de finalizar</strong><p>Al hacer clic en «Finalizar proceso de registro», la inscripción queda cerrada y ya no podrás realizar cambios. Si no haces clic en ese botón, las asignaturas no quedarán inscritas y no se generará la orden o el recibo de pago. Antes de finalizar, verifica que todas las materias y los NRC sean correctos y correspondan a tu plan académico.</p></div></div>
+        </section>
+
+        <section class="section" id="preguntas" aria-labelledby="faqTitle">
+          <div class="section-heading"><div><div class="section-kicker">Resuelve tus dudas</div><h2 id="faqTitle">Preguntas frecuentes</h2><p class="section-intro">Recomendaciones para evitar errores durante el registro de asignaturas.</p></div></div>
+          <div class="faq-list">
+            <details class="faq"><summary>¿Qué debo revisar antes de inscribir materias?</summary><p>Consulta tu turno de inscripción, posibles bloqueos o retenciones y el estado de tu plan académico en Banner, mediante la opción «Prepararse para inscripción».</p></details>
+            <details class="faq"><summary>¿Cómo sé qué asignaturas debo registrar?</summary><p>Identifica tu plan académico y revisa tu avance. Si tienes homologaciones, utiliza el acta firmada como referencia. Evita registrar materias aprobadas o que no correspondan a tu avance.</p></details>
+            <details class="faq"><summary>¿Qué hago si la sección que necesito no tiene cupos?</summary><p>Consulta otra sección o grupo disponible para la asignatura. Los cupos pueden ser limitados. Verifica la disponibilidad directamente en Banner.</p></details>
+            <details class="faq"><summary>¿Qué pasa si selecciono o no selecciono «Finalizar proceso de registro»?</summary><p>Al hacer clic, la inscripción queda cerrada y ya no podrás realizar cambios. Si no haces clic, las asignaturas no quedarán inscritas y no se generará la orden o el recibo de pago. Verifica todas las materias y NRC antes de finalizar.</p></details>
+            <details class="faq"><summary>¿Dónde confirmo que mis materias quedaron inscritas?</summary><p>Después de finalizar, consulta «Ver información de inscripción» y verifica las asignaturas y NRC registrados. La orden de pago se genera desde Alumnos / Cuentas de alumno / Generar orden de pago.</p></details>
+            <details class="faq"><summary>¿A dónde acudo si tengo bloqueos o inconvenientes con Banner?</summary><p>Radica tu solicitud por el formulario institucional de consulta estudiantil. Este canal permite reportar bloqueos, inconvenientes de plataforma, diferencias en créditos y otras solicitudes de servicio.</p></details>
+          </div>
+        </section>
+
+        <section class="section" id="contacto" aria-labelledby="contactTitle">
+          <div class="section-heading"><div><div class="section-kicker">Canales de atención</div><h2 id="contactTitle">¿Necesitas ayuda con tu matrícula?</h2><p class="section-intro">Utiliza los canales institucionales según el tipo de solicitud.</p></div></div>
+          <div class="contact-grid">
+            <div class="contact-main"><h3>Estamos para orientarte durante tu proceso.</h3><p>Para descuentos en el recibo, inconvenientes con la plataforma, bloqueos, créditos institucionales u otros requerimientos, radica tu solicitud por el canal oficial de atención estudiantil.</p><a class="btn btn-primary" href="https://www.areandina.edu.co/consulta-alumnos/#/home" target="_blank" rel="noopener">Ir al formulario de solicitudes ↗</a></div>
+            <div class="contact-side"><h3>Otros accesos institucionales</h3><a class="contact-link" href="https://www.areandina.edu.co/la-institucion/canales-de-atencion-areandina" target="_blank" rel="noopener"><span>Canales de atención Areandina</span><span>Consultar ↗</span></a><a class="contact-link" href="https://estudiantes.areandina.edu.co/ssomanager/saml/login?relayState=/c/auth/SSB" target="_blank" rel="noopener"><span>Portal estudiantil Banner</span><span>Ingresar ↗</span></a><a class="contact-link" href="https://www.areandina.edu.co/" target="_blank" rel="noopener"><span>Sitio web institucional</span><span>Visitar ↗</span></a></div>
+          </div>
+        </section>
+<footer><div><b>Administración de Empresas Virtual</b><br>Portal informativo para el proceso de rematrículas.</div><span>Consulta siempre la información oficial del periodo vigente.<br>La inscripción y disponibilidad se validan en Banner.</span></footer>
+      </div>
+    </main>
+  </div>
+  <script>
+    (function(){
+      'use strict';
+      const defaults={
+        periodo:'Rematrícula 2027',
+        periodoSub:'Turno de matrícula: 14 de diciembre de 2026',
+        fechaActualizacion:'',
+        turnoMatricula:{fecha:'14 de diciembre de 2026',aviso:'Quienes no realicen su proceso de rematrícula en la fecha asignada, podrán realizarlo del dieciocho (18) al veintidós (22) de diciembre de 2026.'},
+        pagos:[
+          {actividad:'Pago rematrícula ordinaria',inicio:'9-dic-26',fin:'29-dic-26'},
+          {actividad:'Pago rematrícula extraordinaria (5% de recargo)',inicio:'30-dic-26',fin:'15-ene-27'},
+          {actividad:'Pago rematrícula extemporánea (10% de recargo)',inicio:'16-ene-27',fin:'22-ene-27'},
+          {actividad:'Reajustes (solo para estudiantes que ya realizaron el pago de matrícula)',inicio:'25-ene-27',fin:'29-ene-27'}
+        ],
+        calendario:[
+          {tipo:'Inicio de clases',fecha:'1 de febrero de 2027',detalle:'Inicio de actividades académicas.'},
+          {tipo:'Finalización de clases',fecha:'28 de mayo de 2027',detalle:'Finalización de actividades académicas.'}
+        ],
+        materias:[]
+      };
+      const incoming=window.PORTAL_DATA||{};
+      let portal=Object.assign({},defaults,incoming);
+      portal.turnoMatricula=Object.assign({},defaults.turnoMatricula,incoming.turnoMatricula||{});
+      portal.pagos=Array.isArray(incoming.pagos)&&incoming.pagos.length?incoming.pagos:defaults.pagos;
+      portal.calendario=Array.isArray(incoming.calendario)&&incoming.calendario.length?incoming.calendario:defaults.calendario;
+      let materias=Array.isArray(portal.materias)?portal.materias:[];
+      const $=id=>document.getElementById(id);
+      const clean=value=>String(value??'').trim();
+      const romanSemesterValues={I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8,IX:9,X:10};
+      const semesterNumber=value=>romanSemesterValues[clean(value).toUpperCase()]||Number(value)||0;
+      const semesterLabel=value=>{const n=semesterNumber(value);return n?String(n)+'.º semestre':clean(value)+' semestre';};
+      const normalizeSearch=value=>clean(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es');
+      const escapeHtml=value=>clean(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+      function renderCalendar(){
+        const turno=portal.turnoMatricula||{};
+        $('turnoFecha').textContent=turno.fecha||'Fecha por confirmar';
+        $('turnoAviso').textContent=turno.aviso||'Consulta la información institucional del proceso de rematrícula.';
+        const pagos=Array.isArray(portal.pagos)?portal.pagos:[];
+        $('paymentRows').innerHTML=pagos.map(p=>'<tr><td>'+escapeHtml(p.actividad||'Actividad de pago')+'</td><td>'+escapeHtml(p.inicio||'Por confirmar')+'</td><td>'+escapeHtml(p.fin||'Por confirmar')+'</td></tr>').join('');
+        const grid=$('calendarGrid');
+        const events=Array.isArray(portal.calendario)?portal.calendario:[];
+        if(!events.length){grid.innerHTML='<div class="empty-calendar"><strong>Fechas académicas pendientes de publicación.</strong><br>Consulta los canales institucionales mientras se actualiza la información del periodo.</div>';return;}
+        grid.innerHTML=events.map(ev=>'<article class="calendar-card"><span class="date-label">'+escapeHtml(ev.tipo||'Fecha importante')+'</span><strong>'+escapeHtml(ev.fecha||'Fecha por confirmar')+'</strong><p>'+escapeHtml(ev.detalle||'')+'</p></article>').join('');
+      }
+      let shownCount=12;
+      const pageSize=12;
+      const selectedSchedule=new Map();
+      const dayOrder=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+
+      function getPlanSemesters(plan){
+        if(!plan)return [];
+        return [...new Set(materias.filter(m=>normalizeSearch(m.plan)===normalizeSearch(plan)).map(m=>clean(m.semestre)).filter(Boolean))]
+          .sort((a,b)=>semesterNumber(a)-semesterNumber(b));
+      }
+      function updateSemesterOptions(){
+        const select=$('filterSemester');
+        const plan=$('filterPlan').value;
+        const previous=select.value;
+        if(!plan){select.disabled=true;select.innerHTML='<option value="">Primero selecciona tu plan</option>';updateSubjectOptions();return;}
+        const semesters=getPlanSemesters(plan);
+        select.disabled=!semesters.length;
+        select.innerHTML='<option value="">Selecciona tu semestre</option>'+semesters.map(s=>'<option value="'+escapeHtml(s)+'">'+escapeHtml(semesterLabel(s))+'</option>').join('');
+        if(semesters.includes(previous))select.value=previous;
+        updateSubjectOptions();
+      }
+      function updateSubjectOptions(){
+        const select=$('filterSubject');
+        const plan=$('filterPlan').value;
+        const sem=$('filterSemester').value;
+        select.value='';
+        if(!plan||!sem){
+          select.disabled=true;
+          select.innerHTML='<option value="">Primero selecciona plan y semestre</option>';
+          $('subjectHelp').textContent='Elige primero tu plan y semestre.';
+          return;
+        }
+        const unique=new Map();
+        materias.filter(m=>normalizeSearch(m.plan)===normalizeSearch(plan)&&clean(m.semestre)===sem).forEach(m=>{
+          const key=normalizeSearch(m.asignatura);
+          if(!unique.has(key))unique.set(key,{asignatura:clean(m.asignatura)});
+        });
+        const subjects=[...unique.values()].sort((a,b)=>a.asignatura.localeCompare(b.asignatura,'es'));
+        $('subjectHelp').textContent=subjects.length?'Selecciona una asignatura para consultar sus secciones, horarios y rango de NRC.':'No hay asignaturas registradas para este semestre. Verifica el plan o consulta al programa.';
+        select.disabled=!subjects.length;
+        select.innerHTML='<option value="">Selecciona una asignatura</option><option value="__ALL__">Ver todas las asignaturas del semestre</option>'+subjects.map(s=>'<option value="'+escapeHtml(s.asignatura)+'">'+escapeHtml(s.asignatura)+'</option>').join('');
+        updateSubjectNrcHelp();
+      }
+      function updateSubjectNrcHelp(){
+        const plan=$('filterPlan').value;
+        const semester=$('filterSemester').value;
+        const subjectCode=$('filterSubject').value;
+        const help=$('subjectHelp');
+        if(!plan||!semester){
+          help.textContent='Selecciona primero tu plan y semestre.';
+          return;
+        }
+        if(!subjectCode){
+          help.textContent='Selecciona una asignatura para consultar su rango de NRC.';
+          return;
+        }
+        if(subjectCode==='__ALL__'){
+          help.textContent='Seleccionaste todas las asignaturas del semestre. Elige una asignatura específica para consultar su rango de NRC.';
+          return;
+        }
+        const nrcs=materias
+          .filter(m=>normalizeSearch(m.plan)===normalizeSearch(plan)&&clean(m.semestre)===semester&&clean(m.asignatura)===subjectCode)
+          .map(m=>Number(clean(m.nrc)))
+          .filter(n=>Number.isSafeInteger(n)&&n>0)
+          .sort((a,b)=>a-b);
+        if(!nrcs.length){
+          help.textContent='No encontramos NRC para esta asignatura en la programación cargada.';
+          return;
+        }
+        const first=nrcs[0];
+        const last=nrcs[nrcs.length-1];
+        const range=first===last?String(first):String(first)+'–'+String(last);
+        help.textContent='Rango de NRC de esta asignatura: '+range+'. Los NRC específicos disponibles aparecen en los resultados.';
+      }
+      function parseTimeRange(text){
+        const match=clean(text).match(/(\d{1,2}):(\d{2})\s*[-–]\s*(\d{1,2}):(\d{2})/);
+        if(!match)return {start:null,end:null};
+        const start=Number(match[1])*60+Number(match[2]);
+        const end=Number(match[3])*60+Number(match[4]);
+        return end>start?{start,end}:{start:null,end:null};
+      }
+      function getScheduleSlots(m){
+        const raw=Array.isArray(m.horarios)&&m.horarios.length?m.horarios:[{dia:m.dia,hora:m.horario}];
+        return raw.map(slot=>{
+          const day=clean(slot.dia||m.dia)||'Día por confirmar';
+          const time=clean(slot.hora||slot.horario||m.horario)||'Horario por confirmar';
+          const range=parseTimeRange(time);
+          return {day,time,start:range.start,end:range.end};
+        });
+      }
+      function formatMinutes(value){
+        if(value===null||value===undefined)return '';
+        return String(Math.floor(value/60)).padStart(2,'0')+':'+String(value%60).padStart(2,'0');
+      }
+      function daySort(day){
+        const key=normalizeSearch(day);
+        const index=dayOrder.findIndex(d=>normalizeSearch(d)===key);
+        return index<0?99:index;
+      }
+      function renderSchedule(){
+        const panel=$('scheduleSummary');
+        const chosen=[...selectedSchedule.values()];
+        panel.hidden=!chosen.length;
+        if(!chosen.length){$('scheduleWeek').innerHTML='';$('scheduleConflicts').hidden=true;$('scheduleNoConflicts').hidden=true;return;}
+        $('scheduleCount').textContent=chosen.length+' '+(chosen.length===1?'sección seleccionada':'secciones seleccionadas');
+
+        const getBlockInfo=m=>{
+          const raw=clean(m.bloqueTexto)||clean(m.bloque);
+          const normalized=normalizeSearch(raw);
+          const subjectName=normalizeSearch(clean(m.asignatura));
+          const subjectCode=normalizeSearch(clean(m.codigo));
+          const isEnglish=/^ingles(?:\s|$)/.test(subjectName)||/^idm\d+/.test(subjectCode);
+          // Inglés se cursa durante todo el semestre: se presenta en un grupo propio
+          // y sus encuentros se comparan tanto con el Bloque 1 como con el Bloque 2.
+          if(isEnglish)return {key:'full-semester',label:'Se cursa durante todo el semestre',order:1.5};
+          if(/^bloque\s*1$/.test(normalized)||clean(m.bloque)==='1')return {key:'block-1',label:'Bloque 1',order:1};
+          if(/^bloque\s*2$/.test(normalized)||clean(m.bloque)==='2')return {key:'block-2',label:'Bloque 2',order:2};
+          if(!raw||normalized.includes('sin bloque')||normalized==='sin especificar')return {key:'unassigned',label:'Sin bloque indicado',order:99};
+          return {key:'other-'+normalized,label:raw,order:50};
+        };
+
+        const events=[];
+        chosen.forEach(m=>{
+          const block=getBlockInfo(m);
+          getScheduleSlots(m).forEach((slot,index)=>events.push({
+            nrc:clean(m.nrc),asignatura:clean(m.asignatura),codigo:clean(m.codigo),grupo:clean(m.grupo),plan:clean(m.plan),semestre:clean(m.semestre),
+            blockKey:block.key,blockLabel:block.label,blockOrder:block.order,
+            day:slot.day,time:slot.time,start:slot.start,end:slot.end,slotIndex:index
+          }));
+        });
+
+        // Las asignaturas de Bloque 1 se comparan entre sí y las de Bloque 2
+        // también. Inglés se cursa durante todo el semestre, por lo que sus
+        // encuentros se comparan con ambos bloques y con los demás niveles de Inglés.
+        // Los bloques 1 y 2 no se comparan entre sí porque corresponden a periodos distintos.
+        const conflictNrcs=new Set();
+        const conflicts=[];
+        for(let i=0;i<events.length;i++){
+          for(let j=i+1;j<events.length;j++){
+            const a=events[i],b=events[j];
+            const sameBlock=a.blockKey===b.blockKey;
+            const includesEnglish=a.blockKey==='full-semester'||b.blockKey==='full-semester';
+            if(a.nrc===b.nrc||(!sameBlock&&!includesEnglish)||a.blockKey==='unassigned'||b.blockKey==='unassigned'||normalizeSearch(a.day)!==normalizeSearch(b.day)||a.start===null||b.start===null)continue;
+            const overlapStart=Math.max(a.start,b.start),overlapEnd=Math.min(a.end,b.end);
+            if(overlapStart<overlapEnd){
+              conflictNrcs.add(a.nrc);conflictNrcs.add(b.nrc);
+              const overlap=formatMinutes(overlapStart)+'–'+formatMinutes(overlapEnd);
+              const scope=[a,b].sort((x,y)=>x.blockOrder-y.blockOrder).map(ev=>ev.blockLabel).filter((label,index,arr)=>arr.indexOf(label)===index).join(' ↔ ');
+              const signature=[a.nrc,b.nrc].sort().join('|')+'|'+[a.blockKey,b.blockKey].sort().join('|')+'|'+normalizeSearch(a.day);
+              if(!conflicts.some(c=>c.signature===signature))conflicts.push({signature,text:scope+' · '+a.day+', '+overlap+': '+a.asignatura+' (NRC '+a.nrc+') coincide con '+b.asignatura+' (NRC '+b.nrc+').' });
+            }
+          }
+        }
+        $('scheduleConflicts').hidden=!conflicts.length;
+        $('scheduleNoConflicts').hidden=Boolean(conflicts.length);
+        $('scheduleConflictList').innerHTML=conflicts.map(c=>'<li>'+escapeHtml(c.text)+'</li>').join('');
+        if(!conflicts.length){
+          $('scheduleNoConflicts').textContent='No detectamos cruces de horario entre las asignaturas seleccionadas. Los encuentros de Inglés se comparan con los del Bloque 1 y el Bloque 2.';
+        }
+
+        const blocks=new Map();
+        events.forEach(ev=>{
+          if(!blocks.has(ev.blockKey))blocks.set(ev.blockKey,{key:ev.blockKey,label:ev.blockLabel,order:ev.blockOrder,items:[]});
+          blocks.get(ev.blockKey).items.push(ev);
+        });
+        const orderedBlocks=[...blocks.values()].sort((a,b)=>a.order-b.order||a.label.localeCompare(b.label,'es'));
+
+        $('scheduleWeek').innerHTML=orderedBlocks.map(block=>{
+          const dayMap=new Map();
+          block.items.forEach(ev=>{
+            const key=normalizeSearch(ev.day);
+            if(!dayMap.has(key))dayMap.set(key,{label:ev.day,items:[]});
+            dayMap.get(key).items.push(ev);
+          });
+          const days=[...dayMap.values()].sort((a,b)=>daySort(a.label)-daySort(b.label));
+          days.forEach(day=>day.items.sort((a,b)=>(a.start??9999)-(b.start??9999)||a.asignatura.localeCompare(b.asignatura,'es')));
+          const uniqueSections=new Set(block.items.map(ev=>ev.nrc)).size;
+          return '<section class="schedule-block" aria-label="'+escapeHtml(block.label)+'">'+
+            '<div class="schedule-block-head"><div><strong>'+escapeHtml(block.label)+'</strong></div><span class="schedule-block-count">'+uniqueSections+' '+(uniqueSections===1?'sección':'secciones')+'</span></div>'+
+            '<div class="schedule-block-days">'+days.map(day=>'<section class="schedule-day" aria-label="'+escapeHtml(day.label)+' · '+escapeHtml(block.label)+'">'+
+              '<div class="schedule-day-head"><strong>'+escapeHtml(day.label)+'</strong><span>'+day.items.length+' '+(day.items.length===1?'clase':'clases')+'</span></div>'+
+              '<div class="schedule-day-list">'+day.items.map(ev=>{
+                const conflict=conflictNrcs.has(ev.nrc);
+                return '<article class="schedule-event'+(conflict?' has-conflict':'')+'">'+
+                  '<div class="schedule-event-time">'+escapeHtml(ev.time)+'</div>'+
+                  '<div class="schedule-event-main"><strong>'+escapeHtml(ev.asignatura)+'</strong><span>Sección '+escapeHtml(ev.grupo||'No indicada')+' · NRC '+escapeHtml(ev.nrc)+'</span>'+(conflict?'<span class="schedule-event-tag">Coincide en horario</span>':'')+'</div>'+
+                  '<button class="remove-schedule" type="button" data-remove-schedule="'+escapeHtml(ev.nrc)+'" aria-label="Quitar '+escapeHtml(ev.asignatura)+' del horario">Quitar</button>'+
+                '</article>';
+              }).join('')+'</div></section>').join('')+'</div></section>';
+        }).join('');
+      }
+      function addToSchedule(nrc){
+        const item=materias.find(m=>clean(m.nrc)===clean(nrc));
+        if(!item)return;
+        const courseKey=[clean(item.plan),clean(item.semestre),clean(item.codigo)||clean(item.asignatura)].join('|');
+        let replaced=null;
+        for(const [key,existing] of selectedSchedule.entries()){
+          const existingKey=[clean(existing.plan),clean(existing.semestre),clean(existing.codigo)||clean(existing.asignatura)].join('|');
+          if(existingKey===courseKey&&clean(existing.nrc)!==clean(item.nrc)){replaced=existing;selectedSchedule.delete(key);}
+        }
+        if(!selectedSchedule.has(clean(item.nrc)))selectedSchedule.set(clean(item.nrc),item);
+        renderSchedule();renderSubjects();
+        $('scheduleStatus').textContent=replaced?'Se reemplazó la sección '+replaced.grupo+' por la sección '+item.grupo+' de '+item.asignatura+'. Se conserva una sola sección por asignatura.':item.asignatura+' (NRC '+item.nrc+') se agregó a tu horario de prueba.';
+        $('scheduleSummary').scrollIntoView({behavior:'smooth',block:'nearest'});
+      }
+      function renderSubjects(){
+        const query=normalizeSearch($('searchText').value);
+        const plan=$('filterPlan').value;
+        const sem=$('filterSemester').value;
+        const subjectCode=$('filterSubject').value;
+        const day=$('filterDay').value;
+        const hasPlanSemester=Boolean(plan&&sem);
+        const hasCriteria=Boolean(query||(hasPlanSemester&&subjectCode)||(!plan&&!sem&&day));
+        const subjectIsSpecific=Boolean(subjectCode&&subjectCode!=='__ALL__');
+
+        if(!hasCriteria){
+          $('resultCount').textContent=hasPlanSemester
+            ?'Selecciona una asignatura en el paso 3 o elige «Ver todas las asignaturas del semestre» y pulsa «Buscar secciones».'
+            :plan?'Ahora selecciona tu semestre para continuar.':'Selecciona tu plan, semestre y asignatura; luego pulsa «Buscar secciones».';
+          $('subjectResults').innerHTML='';
+          $('subjectResults').hidden=true;
+          $('emptySubjects').style.display='none';
+          $('showMoreWrap').hidden=true;
+          $('resultsNextAction').hidden=true;
+          return;
+        }
+
+        const rows=materias.filter(m=>{
+          const planAlias='';
+          const searchable=normalizeSearch([m.asignatura,m.codigo,m.nrc,m.grupo,m.plan,planAlias,m.horario,m.dia,m.bloqueTexto,m.vigencia,m.estado].map(clean).join(' '));
+          return (!query||searchable.includes(query))&&(!plan||clean(m.plan)===plan)&&(!sem||clean(m.semestre)===sem)&&(!subjectCode||subjectCode==='__ALL__'||clean(m.asignatura)===subjectCode)&&(!day||normalizeSearch(m.dia).includes(normalizeSearch(day)));
+        });
+        const visible=rows.slice(0,shownCount);
+        $('subjectResults').hidden=false;
+        $('resultCount').innerHTML='<span class="result-count-strong">'+rows.length.toLocaleString('es-CO')+' secciones encontradas</span><br>Mostrando '+visible.length.toLocaleString('es-CO')+' de '+rows.length.toLocaleString('es-CO')+'. Compara los horarios y agrega a tu horario de prueba la sección que te interese.';
+        $('subjectResults').innerHTML=visible.map(m=>{
+          const planLabel=m.plan;
+          const nrc=escapeHtml(m.nrc);
+          const dates=escapeHtml(m.vigencia||'No indicadas en el archivo');
+          const dayText=escapeHtml(m.dia||'Por confirmar');
+          const timeText=escapeHtml(m.horario||'Por confirmar');
+          const isAdded=selectedSchedule.has(clean(m.nrc));
+          return '<article class="subject-result-card">'+
+            '<div class="subject-result-head"><div><h3>'+escapeHtml(m.asignatura)+'</h3><span class="subject-result-code">Código: '+escapeHtml(m.codigo)+'</span></div><span class="subject-plan-badge">'+escapeHtml(planLabel)+' · '+escapeHtml(semesterLabel(m.semestre))+'</span></div>'+
+            '<div class="subject-result-fields">'+
+              '<div class="subject-result-field"><span>Sección</span><strong>'+escapeHtml(m.grupo||'No indicada')+'</strong></div>'+
+              '<div class="subject-result-field nrc-field"><span>NRC para Banner</span><div class="nrc-row"><strong>'+nrc+'</strong><button type="button" class="copy-nrc" data-nrc="'+nrc+'" aria-label="Copiar NRC '+nrc+'">Copiar NRC</button></div></div>'+
+              '<div class="subject-result-field"><span>Créditos</span><strong>'+escapeHtml(m.creditos||'No indicados')+'</strong></div>'+
+              '<div class="subject-result-field"><span>Bloque</span><strong>'+escapeHtml(m.bloqueTexto||(m.bloque&&m.bloque!=='Sin especificar'?'Bloque '+m.bloque:'Sin bloque indicado'))+'</strong></div>'+
+              '<div class="subject-result-field"><span>Día y horario de la asignatura</span><strong>'+dayText+'</strong><span class="field-secondary">'+timeText+'</span></div>'+
+              '<div class="subject-result-field field-dates"><span>Fecha de inicio y fin de la asignatura</span><strong>'+dates+'</strong></div>'+
+            '</div>'+
+            '<div class="subject-result-actions"><button type="button" class="add-schedule'+(isAdded?' is-added':'')+'" data-add-schedule="'+nrc+'" '+(isAdded?'disabled':'')+'>'+(isAdded?'✓ Agregada al horario de prueba':'＋ Añadir al horario de prueba')+'</button></div>'+
+            '</article>';
+        }).join('');
+        $('emptySubjects').style.display=rows.length?'none':'block';
+        $('showMoreWrap').hidden=rows.length<=visible.length;
+        $('showMore').textContent='Mostrar las siguientes '+Math.min(pageSize,rows.length-visible.length)+' secciones';
+        $('resultsNextAction').hidden=!(hasPlanSemester&&Boolean(subjectCode));
+      }
+
+      function findAnotherSubject(){
+        $('filterSubject').value='';
+        $('searchText').value='';
+        shownCount=pageSize;
+        renderSubjects();
+        const guided=$('guidedFilterGrid');
+        guided.scrollIntoView({behavior:'smooth',block:'center'});
+        window.setTimeout(()=>{const target=$('filterSubject').disabled?'filterPlan':'filterSubject';$(target).focus({preventScroll:true});},450);
+      }
+      renderCalendar();
+      updateSemesterOptions();
+      renderSubjects();
+      renderSchedule();
+      $('filterPlan').addEventListener('change',()=>{
+        $('filterSemester').value='';$('filterSubject').value='';shownCount=pageSize;updateSemesterOptions();renderSubjects();
+      });
+      $('filterSemester').addEventListener('change',()=>{
+        $('filterSubject').value='';shownCount=pageSize;updateSubjectOptions();renderSubjects();
+      });
+      $('filterSubject').addEventListener('change',()=>{updateSubjectNrcHelp();shownCount=pageSize;renderSubjects();});
+      ['searchText','filterDay'].forEach(id=>$(id).addEventListener(id==='searchText'?'input':'change',()=>{shownCount=pageSize;renderSubjects();}));
+      $('searchButton').addEventListener('click',()=>{
+        shownCount=pageSize;
+        renderSubjects();
+        // Desplazar hasta las tarjetas de resultados, no hasta el horario de prueba.
+        requestAnimationFrame(()=>{
+          const results=$('subjectResults');
+          const empty=$('emptySubjects');
+          const target=results&&!results.hidden&&results.children.length?results:
+            empty&&empty.style.display!=='none'?empty:$('resultsMeta');
+          if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+        });
+      });
+      $('findAnotherFromResults').addEventListener('click',findAnotherSubject);
+      $('findAnotherFromSchedule').addEventListener('click',findAnotherSubject);
+      $('showMore').addEventListener('click',()=>{shownCount+=pageSize;renderSubjects();});
+      $('subjectResults').addEventListener('click',async event=>{
+        const addButton=event.target.closest('.add-schedule');
+        if(addButton){addToSchedule(addButton.dataset.addSchedule);return;}
+        const button=event.target.closest('.copy-nrc');
+        if(!button)return;
+        const value=button.dataset.nrc||'';
+        try{
+          if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);}
+          else{
+            const field=document.createElement('textarea');field.value=value;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();
+            const copied=document.execCommand('copy');field.remove();if(!copied)throw new Error('copy');
+          }
+          $('copyStatus').textContent='NRC '+value+' copiado. Búscalo en Banner para agregar la sección correcta.';
+          button.textContent='¡Copiado!';
+          window.setTimeout(()=>{if(button.isConnected)button.textContent='Copiar NRC';},1800);
+        }catch(error){$('copyStatus').textContent='No se pudo copiar automáticamente. Selecciona el NRC '+value+' y cópialo manualmente.';}
+      });
+      $('scheduleSummary').addEventListener('click',event=>{
+        const button=event.target.closest('[data-remove-schedule]');
+        if(!button)return;
+        const nrc=button.dataset.removeSchedule;const removed=selectedSchedule.get(nrc);
+        selectedSchedule.delete(nrc);renderSchedule();renderSubjects();
+        $('scheduleStatus').textContent=removed?removed.asignatura+' (NRC '+nrc+') se retiró del horario.':'';
+      });
+      $('clearSchedule').addEventListener('click',()=>{
+        selectedSchedule.clear();renderSchedule();renderSubjects();$('scheduleStatus').textContent='Tu horario está vacío. Puedes agregar otras secciones desde los resultados.';
+      });
+      $('clearFilters').addEventListener('click',()=>{
+        $('filterPlan').value='';$('searchText').value='';$('filterDay').value='';
+        $('filterSemester').value='';$('filterSubject').value='';updateSemesterOptions();shownCount=pageSize;renderSubjects();
+      });
+      document.querySelectorAll('[data-plan]').forEach(btn=>btn.addEventListener('click',()=>{$('filterPlan').value=btn.dataset.plan;$('filterSemester').value='';$('filterSubject').value='';$('filterDay').value='';$('searchText').value='';updateSemesterOptions();shownCount=pageSize;renderSubjects();$('materias').scrollIntoView({behavior:'smooth'});window.setTimeout(()=>$('filterSemester').focus({preventScroll:true}),450);}));
+
+      const menuToggle=$('menuToggle');
+      function closeMenu(){document.body.classList.remove('menu-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Abrir menú');$('mobileOverlay').setAttribute('aria-hidden','true');}
+      menuToggle.addEventListener('click',()=>{const open=document.body.classList.toggle('menu-open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');$('mobileOverlay').setAttribute('aria-hidden',String(!open));});
+      document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
+      $('mobileOverlay').addEventListener('click',closeMenu);
+      document.querySelectorAll('.nav-link').forEach(a=>a.addEventListener('click',closeMenu));
+      const navLinks=[...document.querySelectorAll('.nav-link')];
+      const observedSections=['inicio','video','calendario','materias','sincronicos','planes','banner','preguntas','contacto'].map(id=>$(id)).filter(Boolean);
+      let scrollSpyQueued=false;
+      function updateActiveNav(){
+        const marker=112;
+        const containing=observedSections.filter(section=>{const r=section.getBoundingClientRect();return r.top<=marker&&r.bottom>marker;});
+        let current=containing[0];
+        if(!current){
+          current=observedSections.slice().sort((a,b)=>Math.abs(a.getBoundingClientRect().top-marker)-Math.abs(b.getBoundingClientRect().top-marker))[0];
+        }
+        navLinks.forEach(link=>link.classList.toggle('active',Boolean(current&&link.getAttribute('href')==='#'+current.id)));
+      }
+      window.addEventListener('scroll',()=>{if(!scrollSpyQueued){scrollSpyQueued=true;window.requestAnimationFrame(()=>{updateActiveNav();scrollSpyQueued=false;});}},{passive:true});
+      updateActiveNav();
+
+
+    })();
+  </script>
+</body>
+</html>
