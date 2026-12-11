@@ -1,0 +1,14 @@
+PORTAL DE REMATRÍCULAS – PÉNSUM 201403 (PROFESIONAL)
+
+El portal presenta únicamente la programación del nivel Profesional (semestres VII y VIII), con 11 NRC.
+
+La sección Planes académicos / Ruta fue retirada y el filtro muestra únicamente Profesional. La programación del nivel Tecnólogo y la ruta SENA / Fuerzas Militares no se muestran en esta versión.
+
+Los horarios de encuentros sincrónicos se consultan en la sección correspondiente de esta web de ayuda, ya que actualmente no se visualizan en Banner. La programación es de referencia y puede estar sujeta a cambios. La inscripción oficial y la disponibilidad de cupos se verifican en Banner.
+
+PUBLICACIÓN
+1. Reemplaza el index.html del repositorio GitHub correspondiente al pénsum 201403.
+2. La programación está integrada en index.html; programacion_201403.json se incluye solo como respaldo.
+3. Conserva la rama main y guarda con Commit changes.
+
+Se conserva la identidad visual institucional CAFE / Areandina, el recurso gráfico oficial y las funciones de calendario, búsqueda, resultados, horario de prueba, guía Banner y canales de atención.

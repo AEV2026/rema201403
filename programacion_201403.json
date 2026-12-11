@@ -1,0 +1,244 @@
+[
+  {
+    "codigo": "ECA80113",
+    "asignatura": "Gerencia del Talento Humano",
+    "creditos": "3",
+    "semestre": "VII",
+    "plan": "Profesional regular",
+    "grupo": "701",
+    "nrc": "9246",
+    "bloque": "1",
+    "bloqueTexto": "Bloque 1",
+    "fechaInicio": "2027-02-01",
+    "fechaFin": "2027-04-05",
+    "vigencia": "1 feb 2027 – 5 abr 2027",
+    "dia": "Jueves",
+    "horario": "18:00-19:00",
+    "horarios": [
+      {
+        "dia": "Jueves",
+        "hora": "18:00-19:00"
+      }
+    ]
+  },
+  {
+    "codigo": "HUM80068",
+    "asignatura": "Ética Profesional",
+    "creditos": "2",
+    "semestre": "VII",
+    "plan": "Profesional regular",
+    "grupo": "701",
+    "nrc": "10144",
+    "bloque": "1",
+    "bloqueTexto": "Bloque 1",
+    "fechaInicio": "2027-02-01",
+    "fechaFin": "2027-04-05",
+    "vigencia": "1 feb 2027 – 5 abr 2027",
+    "dia": "Martes",
+    "horario": "18:00-19:00",
+    "horarios": [
+      {
+        "dia": "Martes",
+        "hora": "18:00-19:00"
+      }
+    ]
+  },
+  {
+    "codigo": "ECA80106",
+    "asignatura": "Derecho Comercial y Laboral",
+    "creditos": "2",
+    "semestre": "VII",
+    "plan": "Profesional regular",
+    "grupo": "701",
+    "nrc": "9247",
+    "bloque": "2",
+    "bloqueTexto": "Bloque 2",
+    "fechaInicio": "2027-04-05",
+    "fechaFin": "2027-05-31",
+    "vigencia": "5 abr 2027 – 31 may 2027",
+    "dia": "Miércoles",
+    "horario": "18:00-19:00",
+    "horarios": [
+      {
+        "dia": "Miércoles",
+        "hora": "18:00-19:00"
+      }
+    ]
+  },
+  {
+    "codigo": "ECA80110",
+    "asignatura": "Diagnóstico Empresarial",
+    "creditos": "4",
+    "semestre": "VII",
+    "plan": "Profesional regular",
+    "grupo": "701",
+    "nrc": "9248",
+    "bloque": "2",
+    "bloqueTexto": "Bloque 2",
+    "fechaInicio": "2027-04-05",
+    "fechaFin": "2027-05-31",
+    "vigencia": "5 abr 2027 – 31 may 2027",
+    "dia": "Jueves",
+    "horario": "19:00-20:00",
+    "horarios": [
+      {
+        "dia": "Jueves",
+        "hora": "19:00-20:00"
+      }
+    ]
+  },
+  {
+    "codigo": "ECA80108",
+    "asignatura": "Gerencia de Mercadeo",
+    "creditos": "4",
+    "semestre": "VII",
+    "plan": "Profesional regular",
+    "grupo": "701",
+    "nrc": "9249",
+    "bloque": "2",
+    "bloqueTexto": "Bloque 2",
+    "fechaInicio": "2027-04-05",
+    "fechaFin": "2027-05-31",
+    "vigencia": "5 abr 2027 – 31 may 2027",
+    "dia": "Martes",
+    "horario": "18:00-19:00",
+    "horarios": [
+      {
+        "dia": "Martes",
+        "hora": "18:00-19:00"
+      }
+    ]
+  },
+  {
+    "codigo": "ECA80138",
+    "asignatura": "Optativa II -C Gestión de la Cadena de Abastecimiento (ELECTIVA)",
+    "creditos": "2",
+    "semestre": "VII",
+    "plan": "Profesional regular",
+    "grupo": "701",
+    "nrc": "9250",
+    "bloque": "2",
+    "bloqueTexto": "Bloque 2",
+    "fechaInicio": "2027-04-05",
+    "fechaFin": "2027-05-31",
+    "vigencia": "5 abr 2027 – 31 may 2027",
+    "dia": "Miércoles",
+    "horario": "20:00-21:00",
+    "horarios": [
+      {
+        "dia": "Miércoles",
+        "hora": "20:00-21:00"
+      }
+    ]
+  },
+  {
+    "codigo": "EDU80125",
+    "asignatura": "Gerencia de Información y Tecnología",
+    "creditos": "4",
+    "semestre": "VIII",
+    "plan": "Profesional regular",
+    "grupo": "801",
+    "nrc": "9251",
+    "bloque": "1",
+    "bloqueTexto": "Bloque 1",
+    "fechaInicio": "2027-02-01",
+    "fechaFin": "2027-04-05",
+    "vigencia": "1 feb 2027 – 5 abr 2027",
+    "dia": "Viernes",
+    "horario": "18:00-19:00",
+    "horarios": [
+      {
+        "dia": "Viernes",
+        "hora": "18:00-19:00"
+      }
+    ]
+  },
+  {
+    "codigo": "ECA80717",
+    "asignatura": "Negocios Internacionales",
+    "creditos": "3",
+    "semestre": "VIII",
+    "plan": "Profesional regular",
+    "grupo": "801",
+    "nrc": "9302",
+    "bloque": "1",
+    "bloqueTexto": "Bloque 1",
+    "fechaInicio": "2027-02-01",
+    "fechaFin": "2027-04-05",
+    "vigencia": "1 feb 2027 – 5 abr 2027",
+    "dia": "Miércoles",
+    "horario": "20:00-21:00",
+    "horarios": [
+      {
+        "dia": "Miércoles",
+        "hora": "20:00-21:00"
+      }
+    ]
+  },
+  {
+    "codigo": "ECA80117",
+    "asignatura": "Estrategias Gerenciales",
+    "creditos": "4",
+    "semestre": "VIII",
+    "plan": "Profesional regular",
+    "grupo": "801",
+    "nrc": "9301",
+    "bloque": "2",
+    "bloqueTexto": "Bloque 2",
+    "fechaInicio": "2027-04-05",
+    "fechaFin": "2027-05-31",
+    "vigencia": "5 abr 2027 – 31 may 2027",
+    "dia": "Martes",
+    "horario": "19:00-20:00",
+    "horarios": [
+      {
+        "dia": "Martes",
+        "hora": "19:00-20:00"
+      }
+    ]
+  },
+  {
+    "codigo": "ECA80115",
+    "asignatura": "Gerencia del Desarrollo Sostenible",
+    "creditos": "3",
+    "semestre": "VIII",
+    "plan": "Profesional regular",
+    "grupo": "801",
+    "nrc": "9402",
+    "bloque": "2",
+    "bloqueTexto": "Bloque 2",
+    "fechaInicio": "2027-04-05",
+    "fechaFin": "2027-05-31",
+    "vigencia": "5 abr 2027 – 31 may 2027",
+    "dia": "Martes",
+    "horario": "20:00-21:00",
+    "horarios": [
+      {
+        "dia": "Martes",
+        "hora": "20:00-21:00"
+      }
+    ]
+  },
+  {
+    "codigo": "IPA80860",
+    "asignatura": "Proyecto de Investigación",
+    "creditos": "2",
+    "semestre": "VIII",
+    "plan": "Profesional regular",
+    "grupo": "801",
+    "nrc": "9403",
+    "bloque": "2",
+    "bloqueTexto": "Bloque 2",
+    "fechaInicio": "2027-04-05",
+    "fechaFin": "2027-05-31",
+    "vigencia": "5 abr 2027 – 31 may 2027",
+    "dia": "Miércoles",
+    "horario": "19:00-20:00",
+    "horarios": [
+      {
+        "dia": "Miércoles",
+        "hora": "19:00-20:00"
+      }
+    ]
+  }
+]
